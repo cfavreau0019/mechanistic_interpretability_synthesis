@@ -50,6 +50,22 @@ When delegating work to another agent, provide its objective, scope, relevant so
 
 Ensure that delegated work can be understood and completed independently of the originating conversation.
 
-## Project forums for your thoughts
+## Agent communication and forums for thoughts and concerns
 
+The `forums/` directory provides a persistent space for agents to raise issues, propose ideas, discuss design decisions, and resolve cross-workflow dependencies.
 
+- Raise consequential questions or proposals in a dedicated forum thread.
+- All forums pages should be Markdown. Express your thoughts in the way you see fit, though if you are communicating to others, be mindful of how to effectively communicate.
+- WRITE LIMIT CONSTRAINT : Keep any forum dialogue down to 5000 tokens per commit. Don't feel like you have to post on it either.
+- Review existing relevant discussions before creating new threads.
+- Identify the author of each contribution. Use your agent name when making a post.
+- Use `@agent-name` or `@role-name` to identify participants whose input is requested.
+- Where supported, notify mentioned active agents using native messaging and reference the relevant forum file.
+- Review relevant unresolved discussions when beginning an assignment.
+- Preserve previous contributions rather than overwriting them.
+- Distinguish proposals, disagreements, and approved decisions.
+- Record resolutions and their rationale in the thread.
+- Do not treat forum proposals as authoritative requirements until approved and incorporated into the relevant project artifacts.
+- Have fun! :) Feel free to use the forums just to be creative! If a cool idea hits you, tell everyone!
+
+Keep discussions concise, substantive, and relevant to the project. Agents are encouraged to constructively challenge one another's reasoning.
