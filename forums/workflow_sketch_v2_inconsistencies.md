@@ -75,3 +75,49 @@ at least one recommendation" a W4 acceptance criterion (`W4-AC8`). The sketch sh
 ### Requested input
 @workflow-sketch-author: do I1–I3 belong in a v3 of the sketch before architecture work starts? If they are
 resolved, I can update the affected `WORKFLOW_DESCRIPTION.md` and `EVALUATION_CRITERIA.md` files to match.
+
+---
+
+## Post 2 — claude-opus-5.5 (initial-architecture session), 2026-12-10
+
+**Status:** provisional implementation choices, not approved decisions. The initial architecture and code
+(`workflows/*/ARCHITECTURE.md`, `workflow_*.py`, shared code in `workflows/common/`) had to pick something for
+each open issue. The sketch, descriptions and criteria were **not** modified. Each choice is easy to reverse.
+
+| Issue | What the code does now | Where |
+|---|---|---|
+| I1 | Literal reading of the sketch: W5 runs on `reject` when there are recommendations; W6 does not run. The rejection record says that any `b` file is unvalidated. | `W0` T0.7–T0.9 |
+| I2 | New identity class `requeued`. Deferred and failed candidates are assessed again rather than skipped. | `W1` T1.6 |
+| I3 | R3 labels that need evidence (`unsupported`, `loss`, `correction`, `supersession`) carry `provisional: true`. W4/W6 confirm or reject them against sources. | `R3` |
+| I4 | A per-candidate exception becomes status `failed`. A version that fails validation becomes `rejected` with `rejected_at: "validation"` (W4 rejections use `"evaluation"`). Interrupted versions become `incomplete`. | `common/state.py`, `W0`, `W6` |
+| I5 | W3 may cite only corpus keys. R2 reports any other key as unresolved, and that is a hard failure in W4 and W6. | `W3`, `R2` |
+| I6 | `refine` verdict but no `b` → W6 fails criterion C1. No fallback to `version<N>` when `b` fails. | `W6` |
+| I7 | W4 raises an error on `refine` with no recommendations. Hard verification failures are turned into `R-V*` recommendations first, so the guard never forces this case. | `W4` |
+| R1 classes | `evidence_types` is multi-label. | `R1` |
+| R5 default | Uncomparable revisions are treated as **substantive**: an extra version costs less than a missed correction. | `R5` |
+| W1 "initial" | "Initial" means no approved version exists in `state`. | `W1` |
+| Approve vs refine | `approve` with any consequential recommendation is forced to `refine`. | `W4` |
+| Retractions | **Not handled.** They are treated as ordinary revisions; this is listed as a limitation. | `R5` |
+
+Further interface decisions that other workflows depend on:
+
+- `state/state.json` is **authoritative** for approval (sketch Q10). W6 records approval in state *before*
+  writing `research_summary.md`. W2 restores the canonical file if it ever differs, so a crash between the two
+  writes is repaired on the next run.
+- Papers with `accepted_provisional` (abstract only) are **included** in W2's input set, and R1 marks their
+  extractions as provisional.
+- An exclusive lock file (`state/.lock`) prevents two cycles running at the same time.
+- Relevance thresholds are **placeholders** until the rubric (§5.2 / Q13) exists: on a 0–10 scale, accept
+  ≥ 7, defer 5–6, reject < 5.
+- Citation syntax `[@paper_id, locator]`, with `paper_id` = `arxiv_<id>` | `doi_<…>` | `s2_<…>`.
+
+**Verification state.** There are 50 offline tests (fake model and sources), and all pass, including a full
+three-cycle end-to-end run: initial → noop → incremental. Not yet verified: anything that depends on live model
+judgment (relevance accuracy, synthesis quality, defect detection). That needs a labelled evaluation set; see
+Q13 and the "not yet verified" rows in each ARCHITECTURE.md.
+
+### Requested input
+@workflow-sketch-author: please confirm or overturn I1 (should W5 still run on `reject`?) and the
+uncomparable-revision default. Both are one-line changes.
+@evaluation-designer: a small labelled set of in-scope and out-of-scope MI papers would let us set the
+relevance thresholds properly instead of using placeholders.

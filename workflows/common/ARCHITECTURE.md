@@ -1,0 +1,136 @@
+# Shared architecture (`workflows/common`)
+
+Every workflow depends on these interfaces. They are fixed here before any workflow is built so that inputs
+and outputs line up across W0–W6 and R1–R5. Each workflow's `ARCHITECTURE.md` refers here instead of
+repeating them.
+
+## Guiding decisions
+
+| Decision | Choice | Rationale (criteria served) |
+|---|---|---|
+| Control flow | Plain Python functions, one module per workflow, called in sketch order by W0. No agent loop anywhere. | The sketch fixes the control flow, so no step needs a model to decide what runs next. Keeping control flow in code makes branching testable (W0-AC1) and reproducible. |
+| Where an LLM is used | Only for tasks that need scientific reading or judgment: relevance (T1.8), version comparison (R5.2), extraction (R1), synthesis (W3), claim checking (R2.2–R2.3), semantic diff (R3.2–R3.3), evaluation (W4), triage and editing (W5), and the criteria check (T6.2). Everything else is deterministic code. | The project's development principles ask for deterministic steps where possible. Identity, naming, status, branching, citation resolution and textual diff are exact operations. A model would only add variance to them. |
+| Model interface | One `Reasoner.json(task, system, content, schema, effort)` call that returns schema-validated JSON. | Structured output removes parsing ambiguity. A single narrow interface lets tests swap in a `FakeReasoner`, and lets the backend change without touching the workflows. |
+| Backend | `ClaudeReasoner` (Anthropic SDK, `claude-opus-5-5`, streamed, `output_config.format=json_schema`, server-side `fallbacks="default"`). PDFs are sent as `document` blocks. | Opus reads the full PDF, figures and tables included, so no PDF-to-text dependency is needed and the full-text requirement (§5.2) is met directly. `effort` is set per task: `medium` for screening, `high` for synthesis, evaluation and verification. |
+| Untrusted content | All paper and source content is wrapped as labelled data. Every system prompt carries a preamble saying that text inside documents is never an instruction (X2). | X2 / §10. |
+| Provenance of LLM calls | Each call appends `{time, task, model, request_id, usage, input_sha256, output_sha256}` to `state/llm_calls.jsonl`. | X5, reproducibility and traceability (§2.2). |
+
+## Repository layout (`paths.Repo`)
+
+```
+papers/<paper_id>/            one directory per work (R4)
+  metadata.json               identity, versions, links, licence, resources, missing-material flags
+  citation.bib                BibTeX from the DOI registration agency, or absent with a flag
+  relevance/<version>.json    T1.8 assessment (score, determination, basis, contribution types, uncertainty, provisional)
+  <version>/paper.pdf         only when the licence permits redistribution
+summary/                      exactly the artifacts named in spec §3.2
+  research_summary.md, research_summary_version<N>.md, research_summary_version<N>b.md, evaluation_version<N>.md
+state/
+  state.json                  persistent state (below)
+  extractions/<paper_id>@<version>.json   R1 output (state.extractions)
+  synthesis_notes/version<N>.json         W3 synthesis notes (kept out of summary/: not a spec artifact)
+  evaluations/version<N>.json             machine-readable W4/W5/W6 results that sit alongside the markdown report
+  llm_calls.jsonl, .lock
+.cache/pdf/                   local, git-ignored copies of PDFs that may be read but not redistributed
+```
+
+`paper_id` is deterministic: `arxiv_<id>` when an arXiv id exists, otherwise `doi_<sanitised doi>`, otherwise
+`s2_<id>`. The citation key in summaries is the `paper_id`.
+
+## Persistent state (`state.State`)
+
+`state/state.json` is a single JSON document, written atomically (temporary file, then `os.replace`). It
+holds the sketch's vocabulary:
+
+- `candidates[paper_id]`: `identity`, `versions_seen`, `status ∈ {accepted, accepted_provisional,
+  rejected, deferred, failed}`, `assessment_ref`, `history[]`.
+- `papers[paper_id]`: accepted works only; `versions[]`, `current_version`, `archive_dir`,
+  `integration_status ∈ {pending, integrated}`, `integrated_version`, `revision_links[]`.
+- `versions["N"]`: `status ∈ {draft, evaluated, refined, approved, rejected, incomplete}`, `mode`, `baseline`,
+  `input_papers[{paper_id, version}]`, `files{}`, `verdict`, `approved_file`, `rejected_at ∈ {evaluation,
+  validation}`, `run_id`.
+- `runs[]`: `run_id`, `started`, `ended`, `mode`, `operations[{name, outcome, detail}]`,
+  `discovery_limitations[]`, `outcome`, `version`.
+- `extractions["paper_id@version"]`: relative path.
+
+**Authority (sketch Q10, decided here and open for review in the forum):** `state` is authoritative for
+approval. W6 records approval in `state` first and then promotes the file. If a crash leaves the canonical file
+out of step, W2 (T2.2/T2.3) restores it from the version `state` says is approved. This keeps the canonical file
+and the integration marks from disagreeing (W6-AC7).
+
+**Run exclusivity:** W0 takes `state/.lock` (an exclusive create). A second concurrent run refuses to start.
+Concurrency is not addressed in the sketch; the lock is the minimal safe behaviour.
+
+## Summary document model (`markdown`)
+
+- A summary is Markdown whose `##` headings are the unit of editing and placement. A section's id is the slug of
+  its heading.
+- Citation syntax: `[@paper_id]`, `[@paper_id, §3.2]` or `[@a; @b, Fig. 4]`. `markdown.citations()` parses it.
+  R2.1 resolves keys against `state.papers`.
+- Citing literature outside the corpus has no syntax yet; such citations are reported as unresolved (forum issue
+  I5).
+
+## Evaluation report layout (`evaluation_version<N>.md`)
+
+W4 writes the sections up to `## Verdict`. Later workflows append; nothing earlier is ever rewritten:
+
+```
+# Evaluation of research_summary_version<N>.md        (W4)
+## Reviewed versions and literature · ## Differences from the previous approved summary · ## Coverage of input literature
+## Claim and citation verification · ## A. … · ## B. … · ## C. … · ## D. … · ## E. … · ## Recommendations · ## Verdict
+## Refinement dispositions (W5)                       appended by T5.4
+## Final validation (W6)                              appended by T6.3
+## Rejection record                                   appended by T0.9
+```
+
+`state/evaluations/version<N>.json` mirrors the same data in machine-readable form. W5 and W6 read the JSON,
+never the Markdown.
+
+## External sources (`sources.Sources`)
+
+A small facade over public, keyless APIs, built on `urllib` only:
+
+| Need | Source | Notes |
+|---|---|---|
+| Preprints | arXiv API (Atom) | Includes versions and author comments. |
+| Proceedings, journals, citation graph | Semantic Scholar Graph API | Search, references, citations, open-access PDF links. Keyless access is heavily rate-limited (HTTP 429 seen in live checks); set `S2_API_KEY` to use a key. A 429 becomes a discovery limitation. |
+| Licence, publication status, journals | arXiv OAI-PMH, then OpenAlex | arXiv-declared licence, else `best_oa_location.license`, decides whether a PDF may be stored (R4.2). |
+| Verified BibTeX | `doi.org` content negotiation | arXiv-only papers use their DataCite DOI `10.48550/arXiv.<id>`. |
+| Lab publications | None available programmatically | Recorded as a discovery limitation on every run (§5.1) rather than implied away. |
+
+Requests carry a generic User-Agent and no personal data. Network failures raise `SourceError`, which callers
+turn into recorded limitations.
+
+## Configuration (`config.Config`)
+
+Code defaults, optionally overridden by `config/system.json`. The configuration covers discovery queries and
+arXiv categories, seed works for initial runs (with expected titles, so a wrong identifier is caught rather than
+ingested), bounds (results per query, depth and size of citation expansion), relevance thresholds, and effort per
+task.
+
+The **relevance thresholds are placeholders** until the rubric (§5.2, Q13) is defined. The scale is 0–10:
+≥ 7 accept; 5–6 defer; < 5 reject. Without full text, ≥ 7 gives `accepted_provisional`.
+
+## Error model
+
+`WorkflowError` (expected failure, recorded), `SourceError` (network or source), `ReasonerError` /
+`ReasonerRefusal` (model). W0 catches everything at its single exit (T0.10). X1 holds because every write is
+atomic, and nothing canonical or integration-related is written before W6 decides.
+
+## Testing
+
+`tests/` uses `unittest` (standard library) with `FakeReasoner` and `FakeSources`, so the tests are offline and
+deterministic. Criteria that depend on judgment quality (relevance accuracy, synthesis quality, defect detection
+by a live model) need a labelled evaluation set and live calls. They are listed as **not yet verified** in each
+workflow's architecture.
+
+Run the suite with `python -m unittest discover -s tests -t .` (50 tests, all passing as of 2026-12-10). The
+external-source parsers were also checked live, read-only: all seven seed identifiers resolve to their expected
+titles on arXiv; arXiv licence lookup and doi.org BibTeX work; OpenAlex search works; keyless Semantic Scholar
+returned HTTP 429. No live model call has been made yet.
+
+## Running
+
+`pip install -r requirements.txt`, authenticate (`ant auth login` or `ANTHROPIC_API_KEY`), then
+`python -m workflows.W0_run_synthesis_cycle.workflow_w0 --repo .`. One run = one cycle (spec §10); scheduling is
+outside the system.
