@@ -29,8 +29,8 @@ the judgment depends on live LLM output. **Not verified** = needs a live evaluat
 
 ## Limitations and unresolved issues
 
-- **Not run end-to-end against the live API.** No credentials were available, and a full cycle costs money,
-  so it needs the user's approval. The first live run should use a small `W1.Config` (e.g. `per_query=3`).
+- **Not run end-to-end live.** A full cycle uses plan usage (Claude Code backend) or API credit, so it needs
+  the user's go-ahead. The first live run should be small (`--per-query 2`).
 - **Rejected cycles retry under a new N with unchanged inputs** (sketch Q5). The test documents this
   behaviour. It can consume budget repeatedly until a policy is decided.
 - **W5 runs after a reject verdict but its output is never validated** (forum I1). Kept as specified.

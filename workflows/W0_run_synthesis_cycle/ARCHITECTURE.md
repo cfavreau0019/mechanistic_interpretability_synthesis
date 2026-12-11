@@ -1,12 +1,14 @@
 # W0_run_synthesis_cycle — Architecture
 
-Implementation: `workflow_w0.py`. Entry point: `python -m workflows.W0_run_synthesis_cycle.workflow_w0 --repo .`
+Implementation: `workflow_w0.py`. Entry point: `python -m workflows.W0_run_synthesis_cycle.workflow_w0 --repo . [--backend claude-code|api]
+[--model ID] [--per-query N]`. The default backend is Claude Code (see `../common/ARCHITECTURE.md`, decision 3);
+`--per-query` shrinks discovery for small trial runs.
 Shared decisions: `../common/ARCHITECTURE.md`.
 
 ## Interface
 
 `run(repo, llm, sources, w1_config=None, fetch_pdf=None) -> run record`. All collaborators are injected, so the
-same orchestrator runs against the Anthropic API and live sources, or against `ScriptedLLM` and fakes.
+same orchestrator runs against Claude (through Claude Code or the API) and live sources, or against `ScriptedLLM` and fakes.
 
 ## Tasks
 

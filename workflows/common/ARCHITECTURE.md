@@ -24,7 +24,7 @@ These cross-workflow decisions are provisional. They were raised in
 | `text.py` | Citation syntax `[@paper_id, locator]`, Markdown sections, sentence-level claims, an "empirical-looking" pre-filter. | W3–W6, R2, R3 |
 | `identity.py` | `paper_id` (arXiv id → DOI → title hash) and cross-identifier matching. | W1, R4 |
 | `sources.py` | arXiv API and Semantic Scholar Graph API clients (urllib). They return uniform candidate records. | W1, R4 |
-| `llm.py` | `ClaudeLLM` (Anthropic SDK, `claude-opus-5-5`, structured outputs, streaming, server-side refusal fallback) and `ScriptedLLM` (deterministic stand-in for tests). Also schema helpers, `<source>` wrapping and shared scientific-standards text. | all judgment tasks |
+| `llm.py` | Three interchangeable backends behind one `json(task, system, content, schema)` call: `ClaudeCodeLLM` (default; runs `claude -p` with `--json-schema`, so it uses the plan Claude Code is signed in with and needs no API access), `ClaudeLLM` (Anthropic SDK: structured outputs, streaming, server-side refusal fallback), and `ScriptedLLM` (deterministic stand-in for tests). All use `claude-opus-5-5`. Also schema helpers, `<source>` wrapping and shared scientific-standards text. | all judgment tasks |
 
 ## Repository layout produced
 
@@ -44,14 +44,22 @@ cache/                                  non-redistributable full texts (git-igno
 1. **One JSON state file instead of a database.** The expected state size is thousands of records. A single
    atomically replaced file is the simplest option that keeps X1 and stays diff-able in git. If concurrent
    runs are ever needed, this needs a lock (concurrency is unaddressed by the spec; see W0).
-2. **Claude reads PDFs directly** (document blocks) instead of local PDF-to-text extraction. This avoids a
-   dependency and keeps figures and tables available for locators. It costs more tokens per call.
-3. **Citation keys are corpus ids.** This makes R2.1 a deterministic lookup and the evidence trail
+2. **Claude reads PDFs directly** instead of local PDF-to-text extraction. The API backend sends them as
+   document blocks; the Claude Code backend copies them into a throwaway directory and allows only the Read
+   tool there. This avoids a dependency and keeps figures and tables available for locators. It costs more
+   tokens per call.
+3. **Claude Code as the default backend.** The user's plan includes Claude Code but not API access. Each
+   call runs in an isolated, non-persistent session: `--restricted` (no code-running tools, user and project
+   settings ignored), `--strict-mcp-config` (no MCP servers), no tools for text-only calls, and only Read for
+   PDF calls. Trade-offs: plan usage limits (a call that hits one fails and W0 closes the run `incomplete`),
+   no `max_tokens` control, and a few seconds of start-up per call. The API backend stays available with
+   `--backend api`.
+4. **Citation keys are corpus ids.** This makes R2.1 a deterministic lookup and the evidence trail
    mechanical. Literature outside the corpus cannot be cited (forum I5).
-4. **Model choice.** `claude-opus-5-5` for every judgment, with effort tuned per task (low for screening,
+5. **Model choice.** `claude-opus-5-5` for every judgment, with effort tuned per task (low for screening,
    medium for checks, high for synthesis and evaluation). Smaller models were not tried: quality is the
    priority, and no evaluation yet shows a cheaper configuration holds quality.
-5. **Prompts carry the spec's scientific standards** (`SCIENTIFIC_STANDARDS`) and label source material as
+6. **Prompts carry the spec's scientific standards** (`SCIENTIFIC_STANDARDS`) and label source material as
    data (`DATA_NOT_INSTRUCTIONS`, X2). All external text is wrapped in `<source>` tags.
 
 ## Evaluation approach (all workflows)
@@ -61,5 +69,5 @@ cache/                                  non-redistributable full texts (git-igno
   `tests/` with `ScriptedLLM` and in-memory sources: `python -m unittest discover -s tests -t .`.
 - **Judgment criteria** (relevance accuracy, extraction faithfulness, synthesis quality, defect detection,
   triage quality, validation rigour) require live LLM runs on labelled or seeded inputs. Their method is in
-  each workflow's `IMPLEMENTATION_EVALUATION.md`. They have **not been run**: no API credentials were
-  available, and live runs cost money and need the user's approval.
+  each workflow's `IMPLEMENTATION_EVALUATION.md`. They have **not been run**: a full run uses plan
+  usage (or API credit) and needs the user's go-ahead. Only the backend itself has been checked live.

@@ -1,8 +1,11 @@
 # System-level implementation evaluation
 
-Evaluated 2026-12-11: `python -m unittest discover -s tests -t .` → 34 tests pass, covering 12 end-to-end
-cycle scenarios and 22 unit tests. Live checks covered the arXiv client (working, date-filtered) and the
-Semantic Scholar client (HTTP 429 without an API key). **No live LLM run has been made.**
+Evaluated 2026-12-11: `python -m unittest discover -s tests -t .` → 38 tests pass: 12 end-to-end cycle
+scenarios, 22 unit tests and 4 backend request-construction tests. Live checks covered the arXiv client (working, date-filtered) and the
+Semantic Scholar client (HTTP 429 without an API key). **No live workflow run has been made.** The Claude
+Code backend was checked live with three small calls: structured output, reading a PDF through the Read tool
+(finding, number and section locator extracted correctly), and ignoring an instruction planted in `<source>`
+text.
 
 ## §11 acceptance criteria
 
@@ -27,10 +30,10 @@ Semantic Scholar client (HTTP 429 without an API key). **No live LLM run has bee
 - **The evaluation report is built by three workflows** (W4, then W5, then W6/T0.9), each under its own
   heading.
 
-## Recommended next evaluation steps (require user approval: live API cost)
+## Recommended next evaluation steps (each uses plan usage or API credit, so needs the user's go-ahead)
 
-1. A small live cycle: `W1.Config(per_query=3, influential_per_query=3, expand_papers=0)`, with credentials
-   (`ant auth login` or `ANTHROPIC_API_KEY`) and `S2_API_KEY`. Inspect the summary and report by hand.
+1. A small live cycle: `python -m workflows.W0_run_synthesis_cycle.workflow_w0 --repo . --per-query 2`
+   (Claude Code backend by default; `S2_API_KEY` recommended). Inspect the summary and report by hand.
 2. Seeded-defect evaluation of W4 and R2 (W4-AC4): one candidate with six planted defects, 3 runs.
 3. Labelled relevance set for W1-AC5 (about 40 papers).
-4. Review costs from `ClaudeLLM.calls` (per-task usage) before scaling the corpus.
+4. Review per-task usage from the backend's `calls` list before scaling the corpus.

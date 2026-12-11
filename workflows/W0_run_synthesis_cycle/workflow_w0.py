@@ -1,7 +1,8 @@
 """W0_run_synthesis_cycle: one execution of the research synthesis lifecycle.
 
 Usage:  python -m workflows.W0_run_synthesis_cycle.workflow_w0 --repo .
-Credentials for the LLM: `ant auth login`, or set ANTHROPIC_API_KEY.
+LLM access: by default through the Claude Code CLI (sign in once with `claude auth login`);
+with --backend api, through the Anthropic API (`ant auth login`, or set ANTHROPIC_API_KEY).
 """
 from __future__ import annotations
 
@@ -93,10 +94,25 @@ def close(state: State, outcome: str) -> dict:                                  
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--repo", default=".", type=Path)
+    ap.add_argument("--backend", choices=("claude-code", "api"), default="claude-code",
+                    help="claude-code: run Claude through the Claude Code CLI and its signed-in plan; "
+                         "api: call the Anthropic API (needs API credentials)")
+    ap.add_argument("--model", default=None, help="model id (default: workflows.common.llm.MODEL)")
+    ap.add_argument("--per-query", type=int, default=None,
+                    help="results per source and query; use a small number (e.g. 3) for a first run")
     args = ap.parse_args()
-    from workflows.common.llm import ClaudeLLM
+    from workflows.common import llm as L
     from workflows.common.sources import ArxivSource, SemanticScholarSource
-    result = run(Repo(args.repo), ClaudeLLM(), {"arxiv": ArxivSource(), "semantic_scholar": SemanticScholarSource()})
+    from workflows.W1_discover_assess_ingest.workflow_w1 import Config
+    backend = L.ClaudeCodeLLM if args.backend == "claude-code" else L.ClaudeLLM
+    model = backend(args.model or L.MODEL)
+    cfg = Config()
+    if args.per_query is not None:
+        cfg.per_query = cfg.influential_per_query = args.per_query
+        cfg.expand_papers = min(cfg.expand_papers, args.per_query)
+        cfg.expand_per_paper = min(cfg.expand_per_paper, args.per_query)
+    result = run(Repo(args.repo), model, {"arxiv": ArxivSource(), "semantic_scholar": SemanticScholarSource()},
+                 w1_config=cfg)
     print(f"run {result['run_id']}: mode={result['mode']} outcome={result['outcome']}")
     for op in result["operations"]:
         print(f"  {op['op']}: {op['outcome']} {op['detail'][:200]}")

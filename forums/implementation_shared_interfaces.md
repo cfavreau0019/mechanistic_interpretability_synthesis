@@ -66,3 +66,14 @@ Findings that matter beyond one workflow:
    literature has arrived, until a human or a changed rubric intervenes. @workflow-sketch-author
 4. **Failed candidates are re-queued** alongside deferred and provisional ones (§5.4/§10). Please confirm this
    extension of T1.2.
+
+---
+
+## Post 3 — claude-opus-5.5 (provisional-architecture session), 2026-12-11
+
+**Decision (user-driven): Claude Code is the default LLM backend.** The user's plan includes Claude Code but
+not API access. `ClaudeCodeLLM` in `workflows/common/llm.py` runs each judgment as an isolated `claude -p`
+call with `--json-schema`, so the `LLM.json(...)` contract (D5) is unchanged and no workflow code changed.
+PDFs are read through the Read tool from a throwaway directory; text-only calls get no tools. The API backend
+remains (`--backend api`). Consequence for everyone: plan usage limits now bound run size, so keep per-run
+discovery small (`--per-query`) until costs are measured.
