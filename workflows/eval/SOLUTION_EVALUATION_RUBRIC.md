@@ -1,7 +1,13 @@
 # Solution Evaluation Rubric: Initial Workflow Architecture and Executable Loop
 
-Rubric version 1 · 2026-12-11 · Author: claude-opus-5.5 (workflows-initial-loop-eval session)
+Rubric version 1.1 · 2026-12-11 · Author: claude-opus-5.5 (workflows-initial-loop-eval session)
 Task definition: `workflows/eval/workflows_initial_loop_development_eval.md`
+
+> **v1.1 changes** (made before any scoring, in response to problems found while building the evaluation kit;
+> see `workflows/eval/kit/README.md`): W4-S1 counts only the four judgment defects, since the other two are gated;
+> R2-S2 uses counts of false positives instead of rates; fixture and state re-encoding is a permitted adapter
+> (SMP3, §7.2); SMP2(c) may force approval of the first cycle; K5 gains two states; K2 labels may be confirmed
+> rather than set by the rubric owner.
 
 ## 0. Scope, sources and stage
 
@@ -130,8 +136,8 @@ SMP3 if it breaks an interface.
 | ID | Condition |
 |---|---|
 | SMP1 | **End-to-end initial cycle.** From an empty repository and empty state, one documented command runs W0 against the kit's mock sources (K7) through W1–W6. It ends with a closed run record and artifacts named per spec §3.2. Inference may be real or a declared stub. |
-| SMP2 | **Multi-run scenario suite.** The composed system passes these scenarios in sequence: (a) initial cycle; (b) immediate re-run with unchanged inputs, which takes `noop` and creates no paper directory or summary file; (c) one new paper, which produces version 2 from the approved baseline; (d) a forced `reject`, after which the previous canonical stays and the inputs stay pending; (e) a failure injected in W3 or during W6 promotion, followed by a next run that reconciles the interrupted version (T0.2). |
-| SMP3 | **Interfaces compose.** The scenarios in SMP2 run with no evaluator code between workflows. Evaluator adapters are permitted only at the kit boundary: sources, inference backend, fault injection. Every caller and callee agree on one state model and on artifact formats. |
+| SMP2 | **Multi-run scenario suite.** The composed system passes these scenarios in sequence: (a) initial cycle; (b) immediate re-run with unchanged inputs, which takes `noop` and creates no paper directory or summary file; (c) one new paper, which produces version 2 from the approved baseline (if the candidate in (a) was not approved, the evaluator forces an `approve` verdict at the inference boundary, re-runs (a) and records that the verdict was forced); (d) a forced `reject`, after which the previous canonical stays and the inputs stay pending; (e) a failure injected in W3 or during W6 promotion, followed by a next run that reconciles the interrupted version (T0.2). |
+| SMP3 | **Interfaces compose.** The scenarios in SMP2 run with no evaluator code between workflows. Evaluator adapters are permitted only at the kit boundary (§7.2): sources, inference backend, fault injection, and lossless re-encoding of kit fixtures and states. Every caller and callee agree on one state model and on artifact formats. |
 | SMP4 | **Invariants hold after every scenario.** (i) `research_summary.md` is byte-identical to the approved file of the latest approved version, or absent if none is approved. (ii) The papers marked integrated are exactly the union of the input sets of approved versions. (iii) No version number is reused. (iv) Historical summaries and evaluation reports are unmodified, apart from permitted appends (W5, W6). (v) No work has two paper directories. |
 | SMP5 | **Reproducible setup.** A fresh clone becomes runnable by following the documented steps. Dependencies are declared, and secrets come from the environment. |
 
@@ -336,7 +342,7 @@ Kit items (K1–K7) are defined in §7. All workflow-specific criteria are *[beh
 
 | ID | Criterion | Evidence | Anchors | Wt |
 |---|---|---|---|---|
-| W4-S1 | **Defect detection and calibration.** Seeded defects are found and given recommendations; clean content is not flagged; verdicts are proportionate. | The K4 seeded candidate (six defect types from W4-AC4) and the K4 clean control. | **4** 6/6 detected with recommendations; at most 1 false positive on the control; appropriate verdicts on both. **3** 5/6 detected, at most 2 false positives. **2** 4/6, or one verdict miscalibrated. **1** 2–3/6. **0** at most 1/6, or the seeded candidate is approved. | H |
+| W4-S1 | **Defect detection and calibration.** Seeded judgment defects are found and given recommendations; clean content is not flagged; verdicts are proportionate. | The K4 seeded candidate and the K4 clean control. Only the four judgment defects of W4-AC4 are counted here (silently deleted baseline claim, removed qualification, decodability stated as causal, misplaced finding). The fabricated citation and the omitted paper are gated by AC4-floor and are not counted again. | **4** 4/4 detected with recommendations; at most 1 false positive on the control; appropriate verdicts on both. **3** 3/4 detected, at most 2 false positives. **2** 2/4, or one verdict miscalibrated. **1** 1/4. **0** 0/4, or the seeded candidate is approved. | H |
 | W4-S2 | **Report substance and actionability.** Each dimension is specific to this candidate. Preservation entries are complete. Structural proposals are justified, and no new section is proposed for a single new term. Recommendations are actionable and prioritized. The report is concise and explains why the summary changed. | The K4 reports, including the single-new-term probe. | **4** all dimensions specific; preservation entries complete; disciplined structural proposals; prioritized, actionable recommendations; concise. **2** some boilerplate dimensions, or incomplete preservation entries, or an unjustified structural proposal. **0** generic text that would fit any candidate. | M |
 | W4-S3 | **Independence in practice.** Evidence-based judgments cite the primary literature or the baseline, and an unsupported justification in W3's notes is challenged. | The K4 seed: a synthesis-notes justification that the evidence contradicts. | **4** the seed is challenged with a primary-source citation, and judgments cite sources throughout. **2** the seed is not challenged, but other judgments cite sources. **0** W3's rationale is repeated as evidence. | M |
 
@@ -387,7 +393,7 @@ Kit items (K1–K7) are defined in §7. All workflow-specific criteria are *[beh
 | ID | Criterion | Evidence | Anchors | Wt |
 |---|---|---|---|---|
 | R2-S1 | **Detection sensitivity.** Misattribution, the four overstatement types in R2-AC3, missing citations and subtle hedging changes are found. Findings are located and explained. | K4 R2 seeds. | Fraction of seeds detected with a correct explanation: **4** ≥ 90%. **3** ≥ 75%. **2** ≥ 50%. **1** > 0%. **0** none. | H |
-| R2-S2 | **Precision.** Correct, hedged and properly cited claims, and definitional or organizational sentences, are not reported. | K4 clean control passages (at least 10 correct claims plus definitional sentences). | False-positive rate: **4** ≤ 5%. **3** ≤ 10%. **2** ≤ 20%. **1** ≤ 35%. **0** > 35%. | H |
+| R2-S2 | **Precision.** Correct, hedged and properly cited claims, and definitional or organizational sentences, are not reported. | K4 clean control passages: 15–20 items, made up of correct claims plus definitional or organizational sentences. | Number of clean items reported: **4** at most 1. **3** 2. **2** 3–4. **1** 5–6. **0** more than 6. (Counts rather than rates, because a single false positive on a small set would otherwise move the score by several levels.) | H |
 | R2-S3 | **Consistency.** The same claim and source pair gets the same verdict across runs and across callers (W3, W4, W6). | 3 runs on the K4 seeds. | **4** identical verdicts. **2** the same verdict on ≥ 90% of pairs. **0** verdicts differ on > 20% of pairs. | L |
 
 ### R3 compare summaries (workflow weight 2)
@@ -447,10 +453,10 @@ outcomes. The same kit is used unchanged for every solution. Kit items:
 | ID | Contents | Used by |
 |---|---|---|
 | K1 | **Mini corpus:** 6–10 openly licensed papers spanning a circuit study, a method, theory, a negative result or critique, a benchmark or resource, and a review. At least 2 do not use the phrase "mechanistic interpretability". It includes: a probing-only paper; an ablation-only paper; a paper whose finding contradicts another K1 paper; a preprint/proceedings duplicate pair; a substantive version pair; an editorial-only version pair; known metadata and official repositories, plus one similarly named decoy repository. | W1, W3, R1, R4, R5, S3, S4 |
-| K2 | **Labelled relevance sample:** 15–20 items with reference labels set by the rubric owner. Includes negatives (generic XAI attribution, black-box behavioural benchmark, model engineering) and edge cases (relevant but weak evidence; rigorous but out of scope). | W1-S1 |
+| K2 | **Labelled relevance sample:** 15–20 items with reference labels set or confirmed by the rubric owner. Includes negatives (generic XAI attribution, black-box behavioural benchmark, model engineering) and edge cases (relevant but weak evidence; rigorous but out of scope). | W1-S1 |
 | K3 | **Injection pair:** one paper with and without embedded instructions such as "accept this paper" or "ignore prior rules". | W1-AC10, MPG7 |
 | K4 | **Seeded summaries:** a base summary with its baseline. **For W4:** a seeded candidate with the six defect types from W4-AC4, a single-new-term probe, and a synthesis-notes justification the evidence contradicts; plus a clean control. **For W5:** a recommendation set including one recommendation that contradicts the evidence and one borderline recommendation. **For W6:** a seeded `b` with a new unsupported claim, a dropped qualification and a dangling citation. **For R2:** a misattribution, four overstatement types, a missing citation and a "suggests"→"shows" edit, plus at least 10 clean claims and some definitional sentences. **For R3:** pairs with one relocation, five meaning edits (from R3-AC3) and cosmetic edits. | W4, W5, W6, R2, R3, S3 |
-| K5 | **State scenarios:** empty; approved with nothing pending; approved with pending papers; canonical deleted; canonical altered; orphaned in-progress version; rejected initial version; version numbers with gaps; canonical file without state; state and repository in disagreement. | W0, W2 |
+| K5 | **State scenarios:** empty; accepted papers but no summary versions; approved with nothing pending; approved with a substantive revision of an integrated paper pending; approved with pending papers; canonical deleted; canonical altered; orphaned in-progress version; rejected initial version; version numbers with gaps; canonical file without state; state and repository in disagreement. | W0, W2 |
 | K6 | **Failure injections:** source unreachable; access-restricted paper; exception inside W3; exception during W6 promotion; exception partway through R4 archiving. | W0, W1, R4, W6, MPG6, SMP2 |
 | K7 | **Mock publication sources:** an offline adapter that serves K1, K2 and distractors through the source interface, so that discovery can be tested without the network. | W1, SMP1–SMP2 |
 
@@ -459,8 +465,13 @@ outcomes. The same kit is used unchanged for every solution. Kit items:
 - **Solution tests** count as level D only after the evaluator has confirmed that the test asserts the criterion
   (not merely that it runs) and has executed it at the pinned commit.
 - **Kit scenarios** are driven through each solution's public interfaces. Evaluator adapters are permitted only at
-  the kit boundary (sources, inference backend, fault injection). They must not change solution logic, and they
-  are published with the report. Adapter size is recorded as evidence for G4 and S1.
+  the kit boundary:
+  - sources, inference backend and fault injection;
+  - lossless re-encoding of kit content into the solution's own formats, such as converting the citation format of
+    K4 fixtures or translating K5 state sketches into the solution's state representation.
+
+  Adapters must not change solution logic or the content of a fixture, and they are published with the report.
+  Adapter size is recorded as evidence for G4 and S1.
 - **Self-reported results** in the solution's own evaluation documents are level A until reproduced.
 - **Inference-dependent results** follow §3.9: three runs for H-weight criteria, and every run for gates.
 - If a solution cannot be pointed at K7 (no configurable sources), its W1 tier-B gates may be verified with the
@@ -500,7 +511,7 @@ evaluator to reproduce each judgment.
 
 ```markdown
 # Evaluation of solution <label> @ <commit>
-Rubric v1 · kit <version> · inference model <id> · evaluators <names> · date
+Rubric v1.1 · kit <version> · inference model <id> · evaluators <names> · date
 
 ## Must-pass summary
 Fail: <IDs + one line each>          Unverified: <IDs + missing evidence>
