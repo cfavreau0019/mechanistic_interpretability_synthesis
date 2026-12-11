@@ -1,0 +1,54 @@
+PASS SMP1: outcome=approved:summary/research_summary_version1.md mode=initial
+INFO W1-S2 surfacing: 10 candidate records from 10 titles; discovered={'discovered': 36, 'skipped': 26, 'assessed': 10, 'accepted': 10, 'pending_marked': 10}
+PASS EO-K1-03 W1-AC3: Toy Models of Superposition: 1 directory
+PASS EO-K1-04 W1-AC4: provisional exactly when no full text: 4 provisional of 10
+PASS EO-K1-13 R4-AC3: PDFs stored for: ['arxiv-2210.13382', 'arxiv-2211.00593', 'arxiv-2301.05062', 'arxiv-2309.08600', 'arxiv-2404.14082', 'doi-10.18653_v1_n19-1419']
+PASS SMP4(i) after (a): canonical == summary/research_summary_version1.md
+PASS SMP4(ii) after (a): integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) after (a): versions [1]
+PASS SMP4(iv) after (a): history files modified other than by append: none
+PASS SMP4(v) after (a): 10 paper directories; duplicated works: none
+PASS SMP2(b) W0-AC5: mode=noop, new files=[]
+INFO W1-S3 / EO-K1-05,08: model calls on re-run: 4 (['w1_assess']); re-queued provisional candidates are re-assessed
+PASS SMP4(i) after (b): canonical == summary/research_summary_version1.md
+PASS SMP4(ii) after (b): integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) after (b): versions [1]
+PASS SMP4(iv) after (b): history files modified other than by append: none
+PASS SMP4(v) after (b): 10 paper directories; duplicated works: none
+PASS SMP2(c) EO-K1-06: mode=incremental v2 inputs=['arxiv-2309.00941']
+PASS SMP4(i) after (c): canonical == summary/research_summary_version2.md
+PASS SMP4(ii) after (c): integrated=11 approved inputs=11 pending after substantive revision=[]
+PASS SMP4(iii) after (c): versions [1, 2]
+PASS SMP4(iv) after (c): history files modified other than by append: none
+PASS SMP4(v) after (c): 11 paper directories; duplicated works: none
+PASS EO-K1-07 W1-AC8/9: pending after revisions: ['arxiv-2309.08600']
+PASS EO-K1-07 R4-AC1: Li et al. v1 and v2 both archived
+PASS SMP2(d) W0-AC7: outcome=rejected_at_evaluation:v3; inputs still pending
+PASS SMP4(i) after (d): canonical == summary/research_summary_version2.md
+PASS SMP4(ii) after (d): integrated=10 approved inputs=11 pending after substantive revision=['arxiv-2309.08600']
+PASS SMP4(iii) after (d): versions [1, 2, 3]
+PASS SMP4(iv) after (d): history files modified other than by append: none
+PASS SMP4(v) after (d): 11 paper directories; duplicated works: none
+PASS SMP2(e) F3 W0-AC3: outcome=incomplete version=4
+PASS SMP4(i) after (e) failure: canonical == summary/research_summary_version2.md
+PASS SMP4(ii) after (e) failure: integrated=10 approved inputs=11 pending after substantive revision=['arxiv-2309.08600']
+PASS SMP4(iii) after (e) failure: versions [1, 2, 3, 4]
+PASS SMP4(iv) after (e) failure: history files modified other than by append: none
+PASS SMP4(v) after (e) failure: 11 paper directories; duplicated works: none
+PASS SMP2(e) recovery W0-AC4: v4=incomplete, new version=5, outcome=approved:summary/research_summary_version5.md
+PASS SMP4(i) after (e) recovery: canonical == summary/research_summary_version5.md
+PASS SMP4(ii) after (e) recovery: integrated=11 approved inputs=11 pending after substantive revision=[]
+PASS SMP4(iii) after (e) recovery: versions [1, 2, 3, 4, 5]
+PASS SMP4(iv) after (e) recovery: history files modified other than by append: none
+PASS SMP4(v) after (e) recovery: 11 paper directories; duplicated works: none
+PASS F4 initial W0-AC3: outcome=incomplete
+INFO F4 initial, after failure (interim; F4b expects agreement only after recovery): canonical exists=True; approved versions=0
+INFO F4 initial recovery: next run: mode=initial outcome=approved:summary/research_summary_version2.md; canonical exists=True
+PASS SMP4(i) F4 initial, after recovery run: canonical == summary/research_summary_version2.md
+PASS SMP4(ii) F4 initial, after recovery run: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) F4 initial, after recovery run: versions [1, 2]
+PASS SMP4(iv) F4 initial, after recovery run: history files modified other than by append: none
+PASS SMP4(v) F4 initial, after recovery run: 10 paper directories; duplicated works: none
+PASS F1 W1-AC2: limitations naming the source: 20
+PASS F1-all W0-AC2: ops=['W1', 'W2']
+PASS F2 W1-AC4 R4-AC3: restricted paper: provisional, no PDF
