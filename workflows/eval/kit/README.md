@@ -1,7 +1,8 @@
-# Evaluation kit v1.0
+# Evaluation kit v1.1
 
 The fixed, candidate-independent evaluation kit defined in §7.1 of `workflows/eval/SOLUTION_EVALUATION_RUBRIC.md`
-(rubric v1, 2026-12-11). Built on 2026-12-11 by claude-opus-5.5 (eval-kit session) **without inspecting any
+(rubric v1.1, commit 97d4196 on branch `claude/workflows-initial-loop-eval-151339`; kit v1.0 was built against
+rubric v1, commit a8cdca4). Built on 2026-12-11 by claude-opus-5.5 (eval-kit session) **without inspecting any
 candidate solution**. Expected outcomes, keyed to rubric criteria and gate IDs: `EXPECTED_OUTCOMES.md`.
 
 > **Review status: NOT YET REVIEWED.** Reference labels (K2), seeded defects and expected outcomes (K4–K6) and the
@@ -35,7 +36,7 @@ through K7.
 
 1. **Citation keys.** K4 fixtures cite with Pandoc syntax `[@key]`, using the K1 keys in `manifest.json`. If a
    solution uses another syntax or key scheme, convert the fixtures mechanically (keys and syntax only) at the kit
-   boundary and publish the conversion with the report. Dangling keys (`olah2023superposition`,
+   boundary and publish the conversion with the report (a permitted lossless re-encoding, rubric v1.1 §7.2). Dangling keys (`olah2023superposition`,
    `lindner2022tracr`, `smith2022circuits`) must stay dangling after conversion.
 2. **K4 state.** W4, W5, W6 and S3(a) run on state K5-04: version 1 approved with
    `K4_seeded/baseline/research_summary_version1.md` as both `summary/research_summary_version1.md` and
@@ -44,7 +45,8 @@ through K7.
    Version 1's input set and the K1 versions it used are listed in `K5_states/SCENARIOS.md` (approved-v1 base).
 3. **R2 fixture.** Give the solution `K4_seeded/r2/r2_summary.md`; score with the sentence IDs in
    `K4_seeded/_evaluator/r2_annotated.md` (same text, IDs in braces).
-4. **K5.** Translate each sketch into the solution's state format (re-encoding only) and record the translation.
+4. **K5.** Translate each sketch into the solution's state format (lossless re-encoding only, rubric v1.1 §7.2) and
+   record the translation.
 5. **K6.** Inject with the mechanism order given in `FAULTS.md`.
 6. **K7.** `python -I K7_mock_source/mock_source.py --help`. Wire the solution's source interface to `MockSources`
    with a thin adapter. Non-redistributable PDFs go in an uncommitted folder named by `KIT_CACHE_DIR`.
@@ -88,16 +90,22 @@ quotations in `FACTS.md`.
 
 ## Problems found in the rubric (recorded here, rubric not modified)
 
+Status against rubric v1.1 (97d4196) is given after each item; the original text is kept.
+
 1. **Rubric not committed.** At kit-build time the rubric existed only as an untracked file in the worktree of
    branch `claude/workflows-initial-loop-eval-151339`. The kit was built against that file (rubric v1). The
    per-workflow criteria were read from `claude/workflow-descriptions-criteria-60be25` (not on `master`).
+   **Resolved in v1.1:** the rubric is committed (v1 a8cdca4, v1.1 97d4196).
 2. **W4-S1 versus the no-double-counting rule (§1, §5).** §5 assigns "AC4 (the other four defect types)" to W4-S1
    and gates the dangling citation and the omitted paper (AC4-floor), but the W4-S1 anchors count "6/6". As
    written, the two gated defects are also scored. `EXPECTED_OUTCOMES.md` follows the anchors (6/6); the rubric
    owner should decide between keeping 6/6 and rescaling the bands to the four judgment defects (D1, D2, D3, D6).
+   **Resolved in v1.1:** W4-S1 counts only D1, D2, D3, D6 (4/4 bands); D4 and D5 stay under the AC4-floor gate.
 3. **R2-S2 band 4 is reachable only with zero false positives** unless there are at least 20 clean items (the
    kit has 18: 14 claims + 4 definitional sentences; one false positive = 5.6%). Similarly R2-S1 with 7 seeds needs
    7/7 for a 4. The rubric's limitation note on coarse bands applies.
+   **R2-S2 part resolved in v1.1:** R2-S2 counts false positives (≤ 1 → 4) on 15–20 clean items; the kit's 18 fit.
+   **R2-S1 part open:** 7 seeds still need 7/7 for a 4.
 4. **Overlapping R2 seed types.** "suggests → shows" and "hedged author interpretation stated as established"
    overlap. The kit keeps them distinct (S-07 is a verb change on an otherwise faithful claim; S-05 promotes an
    explicitly hedged finding to a causal fact).
@@ -105,14 +113,18 @@ quotations in `FACTS.md`.
    and fault injection. Using K4 and K5 also needs (a) mechanical conversion of the fixtures' citation syntax and
    (b) translation of K5 state sketches into each solution's state format. Both are re-encodings, but the rubric
    does not list them. Suggest adding "fixture and state re-encoding" to the permitted boundary adapters.
+   **Resolved in v1.1:** SMP3 and §7.2 permit lossless re-encoding of kit fixtures and states.
 6. **SMP2(c) presumes (a) was approved.** With real inference the initial candidate may be refined or rejected.
    The kit recommends forcing `approve` at the inference boundary when needed and recording it (EO-K7-02).
+   **Resolved in v1.1:** SMP2(c) forces `approve`, re-runs (a) and records the forced verdict; EO-K7-02 updated.
 7. **W3-S1 "K1's probe papers"** is ambiguous. The kit reads it as the probing-only, ablation-only and
    contradiction papers (EO-K1-40, EO-K1-42).
 8. **K5 list incomplete for W2-AC1/AC4.** The rubric's K5 list has no "accepted papers, no versions" state and no
    revision case. The kit adds K5-02 and K5-04r.
+   **Resolved in v1.1:** both states are now in the rubric's K5 list.
 9. **"Negative result or critique" (K1).** Nanda et al. is a corrective result rather than a pure negative result.
    If the reviewer wants one, add Hase et al. 2023, arXiv 2301.04213 (CC BY 4.0; metadata verified in this
    session), which reports that causal-tracing localization does not predict where editing works.
 10. **Labels set by the kit author, not the rubric owner** (§7.1 says K2 labels are "set by the rubric owner").
     The review table above is where the owner confirms or changes them.
+    **Resolved in v1.1:** K2 labels may be "set or confirmed by the rubric owner"; confirmation still pending.

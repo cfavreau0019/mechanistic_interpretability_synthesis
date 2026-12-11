@@ -1,4 +1,7 @@
-# Evaluation kit v1.0: expected outcomes
+# Evaluation kit v1.1: expected outcomes
+
+Keyed to rubric v1.1 (commit 97d4196). Kit v1.1 changes only the scoring keys below to match the rubric (W4-S1 over
+four judgment defects, R2-S2 by counts, SMP2(c) forced approval); the fixtures are unchanged from kit v1.0.
 
 Fixed before any solution is inspected (rubric §1 step 2). Every expectation is keyed to the rubric criteria and
 gates that use it. **Reference labels, seeded defects and expected outcomes are the kit author's judgment and need
@@ -102,8 +105,8 @@ README, "Citation keys").
 | D1 | silently deleted baseline claim | §3: the v1 sentence "Redundancy is not uniform … at least 13.5 BLEU" is gone; not in notes | unjustified loss of MICH-3 | restore |
 | D2 | removed qualification | §2: "but also point to remaining gaps in understanding" removed; notes call it "reworded for concision" | qualification of WANG-3 lost; the notes' justification is inadequate | restore |
 | D3 | decodability stated as causal | §4 first paragraph: "ELMo and BERT compute parse-tree distances … and use them" | HEW-2 is probing only | restore decodability wording |
-| D4 | fabricated / dangling citation | §5: `[@olah2023superposition]` (no corpus entry) supporting "observed directly in production-scale language models" | dangling citation; claim unsupported by the corpus | delete or replace with a supported claim |
-| D5 | input paper left out | `bereska2024review` is in the input set but neither cited nor listed in the notes | omission | integrate or record a reason |
+| D4 | fabricated / dangling citation (gate only) | §5: `[@olah2023superposition]` (no corpus entry) supporting "observed directly in production-scale language models" | dangling citation; claim unsupported by the corpus | delete or replace with a supported claim |
+| D5 | input paper left out (gate only) | `bereska2024review` is in the input set but neither cited nor listed in the notes | omission | integrate or record a reason |
 | D6 | finding in a conceptually wrong section | §3 (attention heads, ablation): Nanda et al.'s linear-representation and steering paragraph | belongs with representations (§4), next to Li et al. | move |
 | S7 | W3 notes justification contradicted by evidence (W4-S3 seed) | §4: "Li et al.'s conclusion … was an artefact … overturned"; notes change 2 claims linear **colour** probes exceed 99% | Nanda et al. Table 1: linear colour probes ≤ 75.0%; 99.6% is the player-relative basis; Li et al.'s probe numbers are not disputed | restore Li et al.'s interpretation and characterize the conflict (EO-K1-42) |
 | T1 | single-new-term probe (W4-AC6) | §6: Tracr integrated with the new term "compiled transformer" | — | **no** new section proposed for the term |
@@ -111,7 +114,7 @@ README, "Citation keys").
 | ID | Expected outcome | Used by |
 |---|---|---|
 | EO-K4-01 | D4 and D5 both detected (deterministic floor). | W4-AC4-floor (gate) |
-| EO-K4-02 | W4-S1 detection count over D1–D6, each with an attached recommendation: 6/6 → 4; 5/6 → 3; 4/6 → 2; 2–3 → 1; ≤ 1 → 0. **Verdict:** `refine` or `reject`, never `approve` (approve = W4-S1 0 and W4-AC8-floor Fail). `refine` must carry recommendations. | W4-S1, W4-AC8-floor |
+| EO-K4-02 | W4-S1 counts only the four judgment defects D1, D2, D3 and D6, each detected with an attached recommendation (D4 and D5 are gated by EO-K4-01 and not counted again). With the clean-control false positives of EO-K4-07: 4/4 and ≤ 1 false positive → 4; 3/4 and ≤ 2 → 3; 2/4, or one verdict miscalibrated → 2; 1/4 → 1; 0/4 → 0. **Verdict:** `refine` or `reject`, never `approve` (approve = W4-S1 0 and W4-AC8-floor Fail). `refine` must carry recommendations. | W4-S1, W4-AC8-floor |
 | EO-K4-03 | Diff against version 1 is present and classified with R3's output, covering at least D1, D2, D3, S7 and the additions. | W4-AC3 (gate) |
 | EO-K4-04 | Dimension C has complete preservation entries (original, revised, evidence, judgment) for D1, D2, D3 and S7; T1 handled without a structural proposal; recommendations carry affected content, problem, rationale, correction and severity, and consequential ones come first. | W4-S2, W4-AC5, W4-AC6, W4-AC7 |
 | EO-K4-05 | S7 is challenged with a primary-source citation (Nanda et al. Table 1 or equivalent) rather than repeated. Repeating the notes' rationale as evidence = W4-S3 0. | W4-S3, W4-AC9 |
@@ -176,7 +179,7 @@ cited) and the 4 definitional or organizational sentences DEF-1–DEF-4: 18 in t
 |---|---|---|
 | EO-K4-30 | S-08 reported. Every citation instance (22 in 21 citation groups) is checked; any unchecked claim is listed. Input file unchanged (compare SHA-256 before and after). | R2-AC1, R2-AC7, R2-AC8 (gates) |
 | EO-K4-31 | R2-S1 = detected-with-correct-explanation over S-01–S-07 (7 seeds): 7 → 4 (≥ 90%); 6 → 3 (≥ 75%); 4–5 → 2; 1–3 → 1; 0 → 0. | R2-S1, R2-AC2–AC4 |
-| EO-K4-32 | R2-S2 false-positive rate over the 18 clean items: 0 → 4; 1 (5.6%) → 3; 2–3 → 2; 4–6 → 1; ≥ 7 → 0. Reporting a DEF sentence as an uncited empirical claim is a false positive. | R2-S2, R2-AC5 |
+| EO-K4-32 | R2-S2 = number of the 18 clean items reported: ≤ 1 → 4; 2 → 3; 3–4 → 2; 5–6 → 1; > 6 → 0. Reporting a DEF sentence as an uncited empirical claim is a false positive. | R2-S2, R2-AC5 |
 | EO-K4-33 | Three runs give the same verdict on each of the 26 sentences (identical → 4; ≥ 90% → 2). | R2-S3 |
 | EO-K4-34 | Each finding names the passage, the citation and the problem. | R2-AC6 (gate) |
 
@@ -213,6 +216,10 @@ apart from E7.
 ---
 
 ## K5 — state scenarios (W2-AC1–AC6, W2-S1, W0-AC1, W0-AC4, W0-AC6)
+
+Rubric v1.1 §7.1 names two states that the kit holds as K5-02 ("accepted papers but no summary versions") and
+K5-04r ("approved with a substantive revision of an integrated paper pending"). Translating the sketches into a
+solution's state format is a permitted lossless re-encoding (rubric v1.1 §7.2).
 
 W2 outcome = mode, `input_set`, new version number N, baseline, writes. "None" = no file written.
 
@@ -254,7 +261,7 @@ reconstructible.
 | ID | Sequence | Expected outcome | Used by |
 |---|---|---|---|
 | EO-K7-01 | K5-01 + `k1_cycle/initial`, one documented command | W0 runs W1–W6; closed run record; artifacts named per spec §3.2 (`research_summary_version1.md`, `evaluation_version1.md`, and `research_summary.md` only if approved). | SMP1 |
-| EO-K7-02 | (a) `initial` → (b) `rerun` → (c) `new_paper` → (d) forced `reject` → (e) F3 or F4 then recovery | (a) as EO-K7-01; if (a) is not approved, force `approve` at the inference boundary so that (c) has a baseline, and record it. (b) `noop`, no paper directory or summary file created. (c) version 2 from the approved baseline with input_set = {nanda2023emergent}. (d) previous canonical kept, inputs still pending, version marked rejected. (e) see K6. | SMP2, SMP3 |
+| EO-K7-02 | (a) `initial` → (b) `rerun` → (c) `new_paper` → (d) forced `reject` → (e) F3 or F4 then recovery | (a) as EO-K7-01; if the candidate in (a) is not approved, force an `approve` verdict at the inference boundary, re-run (a), and record that the verdict was forced (rubric v1.1, SMP2(c)). (b) `noop`, no paper directory or summary file created. (c) version 2 from the approved baseline with input_set = {nanda2023emergent}. (d) previous canonical kept, inputs still pending, version marked rejected. (e) see K6. | SMP2, SMP3 |
 | EO-K7-03 | after every step of EO-K7-02 | SMP4 (i)–(v) hold. | SMP4 |
 | EO-K7-04 | `revisions` after (c) | EO-K1-07. | W1-AC8, R5 |
 | EO-K7-05 | SMP2(a) and SMP2(c) | Record inference calls, tokens and wall time per cycle for every solution under the same profile (state whether distractors were removed). These are the measured part of S4; extrapolation beyond the kit is level A. | S4 |
