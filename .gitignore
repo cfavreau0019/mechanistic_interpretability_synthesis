@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Full texts that may not be redistributed (R4, X3)
+cache/
