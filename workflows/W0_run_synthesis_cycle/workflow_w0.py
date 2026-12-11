@@ -119,8 +119,11 @@ def run_synthesis_cycle(ctx: Ctx, wf: Workflows | None = None) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run one MI research synthesis cycle (W0).")
     parser.add_argument("--repo", default=".", help="repository root (default: current directory)")
+    parser.add_argument("--reasoner", choices=["claude_code", "api"], default=None,
+                        help="model backend: claude_code (your Claude subscription, via the Claude Code CLI) or api "
+                             "(Anthropic API credentials); default from config, which is claude_code")
     args = parser.parse_args(argv)
-    ctx = context_mod.build(Path(args.repo))
+    ctx = context_mod.build(Path(args.repo), reasoner_kind=args.reasoner)
     run = run_synthesis_cycle(ctx)
     print(json.dumps({k: run[k] for k in ("run_id", "mode", "version", "outcome")}, indent=2))
     return 0 if run["outcome"] != "incomplete" else 1

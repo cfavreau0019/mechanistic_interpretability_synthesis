@@ -1,1 +1,2 @@
+# Only needed for the optional `api` reasoner backend; the default `claude_code` backend uses no packages.
 anthropic>=1.0

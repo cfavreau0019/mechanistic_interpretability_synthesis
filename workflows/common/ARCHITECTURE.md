@@ -11,7 +11,7 @@ repeating them.
 | Control flow | Plain Python functions, one module per workflow, called in sketch order by W0. No agent loop anywhere. | The sketch fixes the control flow, so no step needs a model to decide what runs next. Keeping control flow in code makes branching testable (W0-AC1) and reproducible. |
 | Where an LLM is used | Only for tasks that need scientific reading or judgment: relevance (T1.8), version comparison (R5.2), extraction (R1), synthesis (W3), claim checking (R2.2–R2.3), semantic diff (R3.2–R3.3), evaluation (W4), triage and editing (W5), and the criteria check (T6.2). Everything else is deterministic code. | The project's development principles ask for deterministic steps where possible. Identity, naming, status, branching, citation resolution and textual diff are exact operations. A model would only add variance to them. |
 | Model interface | One `Reasoner.json(task, system, content, schema, effort)` call that returns schema-validated JSON. | Structured output removes parsing ambiguity. A single narrow interface lets tests swap in a `FakeReasoner`, and lets the backend change without touching the workflows. |
-| Backend | `ClaudeReasoner` (Anthropic SDK, `claude-opus-5-5`, streamed, `output_config.format=json_schema`, server-side `fallbacks="default"`). PDFs are sent as `document` blocks. | Opus reads the full PDF, figures and tables included, so no PDF-to-text dependency is needed and the full-text requirement (§5.2) is met directly. `effort` is set per task: `medium` for screening, `high` for synthesis, evaluation and verification. |
+| Backends | Two interchangeable implementations, chosen by `reasoner` in config or `--reasoner` on the W0 CLI. **`claude_code` (default):** `ClaudeCodeReasoner` (`claude_code.py`) runs the Claude Code CLI headless (`claude -p --output-format json --json-schema … --effort …`) on the user's Claude subscription login. The prompt goes on stdin. PDFs are written to a private temporary folder that is the only place the Read tool (the only tool enabled) can reach. Replies are validated against the schema locally, with one retry on a mismatch. **`api`:** `ClaudeReasoner` (Anthropic SDK, `claude-opus-5-5`, streamed, `output_config.format=json_schema`, server-side `fallbacks="default"`, PDFs as `document` blocks). | The owner has a Claude subscription and no API access, so the subscription backend is the default. Both backends read full PDFs, figures and tables included, so no PDF-to-text dependency is needed (§5.2). `effort` is set per task in both. Trade-offs of `claude_code`: calls count against the subscription's usage limits; a limit stops the run, which is recorded as `incomplete` and can be resumed by the next run. Each call also starts a process, and long PDFs are read in several tool turns. Personal use only: a system run for others should use `api`. |
 | Untrusted content | All paper and source content is wrapped as labelled data. Every system prompt carries a preamble saying that text inside documents is never an instruction (X2). | X2 / §10. |
 | Provenance of LLM calls | Each call appends `{time, task, model, request_id, usage, input_sha256, output_sha256}` to `state/llm_calls.jsonl`. | X5, reproducibility and traceability (§2.2). |
 
@@ -124,13 +124,13 @@ deterministic. Criteria that depend on judgment quality (relevance accuracy, syn
 by a live model) need a labelled evaluation set and live calls. They are listed as **not yet verified** in each
 workflow's architecture.
 
-Run the suite with `python -m unittest discover -s tests -t .` (50 tests, all passing as of 2026-12-10). The
+Run the suite with `python -m unittest discover -s tests -t .` (58 tests, all passing as of 2026-12-11). The
 external-source parsers were also checked live, read-only: all seven seed identifiers resolve to their expected
 titles on arXiv; arXiv licence lookup and doi.org BibTeX work; OpenAlex search works; keyless Semantic Scholar
-returned HTTP 429. No live model call has been made yet.
+returned HTTP 429. Live model checks (2026-12-11, `claude_code` backend): a real abstract screen (T1.8) of the IOI paper returned valid structured output in 6 s, and a PDF attachment was read correctly through the Read tool. No full live cycle has been run.
 
 ## Running
 
-`pip install -r requirements.txt`, authenticate (`ant auth login` or `ANTHROPIC_API_KEY`), then
-`python -m workflows.W0_run_synthesis_cycle.workflow_w0 --repo .`. One run = one cycle (spec §10); scheduling is
+With the default `claude_code` backend, nothing needs installing beyond Python and Claude Code (signed in with your Claude account): run
+`python -m workflows.W0_run_synthesis_cycle.workflow_w0 --repo .`. For the `api` backend, `pip install -r requirements.txt`, authenticate (`ant auth login` or `ANTHROPIC_API_KEY`), and add `--reasoner api`. Optional `config/system.json` keys: `claude_code.model` (e.g. `"sonnet"`, to use less of the subscription), `claude_code.executable`, `claude_code.timeout_s`. One run = one cycle (spec §10); scheduling is
 outside the system.

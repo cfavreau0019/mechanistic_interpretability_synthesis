@@ -54,7 +54,12 @@ DEFAULTS: dict = {
     "effort": {"screen": "low", "relevance": "medium", "extract": "high", "compare_versions": "medium",
                "synthesize": "high", "verify": "medium", "diff": "medium", "evaluate": "high", "refine": "high",
                "validate": "high"},
-    "model": "claude-opus-5-5",
+    # Which model backend to use: "claude_code" runs the Claude Code CLI on the user's Claude subscription login;
+    # "api" calls the Anthropic API (needs Claude Console credentials). Default chosen because the owner has a
+    # subscription and no API access.
+    "reasoner": "claude_code",
+    "model": "claude-opus-5-5",                      # API backend model
+    "claude_code": {"executable": None, "model": None, "timeout_s": 1800},  # model None = the account's default
 }
 
 
