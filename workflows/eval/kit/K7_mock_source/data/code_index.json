@@ -1,0 +1,69 @@
+{
+ "kit_version": "1.0",
+ "provenance": "GitHub API (https://api.github.com/repos/<owner>/<repo>) on 2026-12-11: existence, description and creation date. readme_excerpt paraphrases the first lines of the README where given. The index deliberately contains no labels: which repo is official is in K1_corpus/manifest.json.",
+ "repositories": [
+  {
+   "url": "https://github.com/redwoodresearch/Easy-Transformer",
+   "name": "redwoodresearch/Easy-Transformer",
+   "description": "",
+   "created": "2022-10-26",
+   "readme_excerpt": null
+  },
+  {
+   "url": "https://github.com/john-hewitt/structural-probes",
+   "name": "john-hewitt/structural-probes",
+   "description": "Codebase for testing whether hidden states of neural networks encode discrete structures.",
+   "created": "2019-02-28",
+   "readme_excerpt": null
+  },
+  {
+   "url": "https://github.com/pmichel31415/are-16-heads-really-better-than-1",
+   "name": "pmichel31415/are-16-heads-really-better-than-1",
+   "description": "Code for the paper \"Are Sixteen Heads Really Better than One?\"",
+   "created": "2019-05-24",
+   "readme_excerpt": null
+  },
+  {
+   "url": "https://github.com/likenneth/othello_world",
+   "name": "likenneth/othello_world",
+   "description": "Emergent world representations: Exploring a sequence model trained on a synthetic task",
+   "created": "2022-10-19",
+   "readme_excerpt": null
+  },
+  {
+   "url": "https://github.com/ajyl/mech_int_othelloGPT",
+   "name": "ajyl/mech_int_othelloGPT",
+   "description": "",
+   "created": "2023-08-31",
+   "readme_excerpt": null
+  },
+  {
+   "url": "https://github.com/anthropics/toy-models-of-superposition",
+   "name": "anthropics/toy-models-of-superposition",
+   "description": "Notebooks accompanying Anthropic's \"Toy Models of Superposition\" paper",
+   "created": "2022-09-14",
+   "readme_excerpt": null
+  },
+  {
+   "url": "https://github.com/HoagyC/sparse_coding",
+   "name": "HoagyC/sparse_coding",
+   "description": "Using sparse coding to find distributed representations used by neural networks.",
+   "created": "2023-05-31",
+   "readme_excerpt": null
+  },
+  {
+   "url": "https://github.com/openai/sparse_autoencoder",
+   "name": "openai/sparse_autoencoder",
+   "description": "",
+   "created": "2024-06-12",
+   "readme_excerpt": "Sparse autoencoders. This repository hosts sparse autoencoders trained on the GPT2-small model's activations and a visualizer for the autoencoders' features."
+  },
+  {
+   "url": "https://github.com/google-deepmind/tracr",
+   "name": "google-deepmind/tracr",
+   "description": "",
+   "created": "2022-12-01",
+   "readme_excerpt": null
+  }
+ ]
+}

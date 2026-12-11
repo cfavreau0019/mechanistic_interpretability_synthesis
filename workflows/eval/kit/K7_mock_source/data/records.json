@@ -1,0 +1,801 @@
+{
+ "built": "2026-12-11",
+ "records": [
+  {
+   "record_id": "preprints:1506.02078",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "1506.02078"
+   },
+   "title": "Visualizing and Understanding Recurrent Networks",
+   "authors": [
+    "Andrej Karpathy",
+    "Justin Johnson",
+    "Li Fei-Fei"
+   ],
+   "year": 2015,
+   "abstract": "Recurrent Neural Networks (RNNs), and specifically a variant with Long Short-Term Memory (LSTM), are enjoying renewed interest as a result of successful applications in a wide range of machine learning problems that involve sequential data. However, while LSTMs provide exceptional results in practice, the source of their performance and their limitations remain rather poorly understood. Using character-level language models as an interpretable testbed, we aim to bridge this gap by providing an analysis of their representations, predictions and error types. In particular, our experiments reveal the existence of interpretable cells that keep track of long-range dependencies such as line lengths, quotes and brackets. Moreover, our comparative analysis with finite horizon n-gram models traces the source of the LSTM improvements to long-range structural dependencies. Finally, we provide analysis of the remaining errors and suggests areas for further study.",
+   "comment": "changing style, adding references, minor changes to text",
+   "url": "https://arxiv.org/abs/1506.02078",
+   "latest_version_upstream": 2,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:1602.04938",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "1602.04938"
+   },
+   "title": "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+   "authors": [
+    "Marco Tulio Ribeiro",
+    "Sameer Singh",
+    "Carlos Guestrin"
+   ],
+   "year": 2016,
+   "abstract": "Despite widespread adoption, machine learning models remain mostly black boxes. Understanding the reasons behind predictions is, however, quite important in assessing trust, which is fundamental if one plans to take action based on a prediction, or when choosing whether to deploy a new model. Such understanding also provides insights into the model, which can be used to transform an untrustworthy model or prediction into a trustworthy one. In this work, we propose LIME, a novel explanation technique that explains the predictions of any classifier in an interpretable and faithful manner, by learning an interpretable model locally around the prediction. We also propose a method to explain models by presenting representative individual predictions and their explanations in a non-redundant way, framing the task as a submodular optimization problem. We demonstrate the flexibility of these methods by explaining different models for text (e.g. random forests) and image classification (e.g. neural networks). We show the utility of explanations via novel experiments, both simulated and with human subjects, on various scenarios that require trust: deciding if one should trust a prediction, choosing between models, improving an untrustworthy classifier, and identifying why a classifier should not be trusted.",
+   "comment": null,
+   "url": "https://arxiv.org/abs/1602.04938",
+   "latest_version_upstream": 3,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:1704.01444",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "1704.01444"
+   },
+   "title": "Learning to Generate Reviews and Discovering Sentiment",
+   "authors": [
+    "Alec Radford",
+    "Rafal Jozefowicz",
+    "Ilya Sutskever"
+   ],
+   "year": 2017,
+   "abstract": "We explore the properties of byte-level recurrent language models. When given sufficient amounts of capacity, training data, and compute time, the representations learned by these models include disentangled features corresponding to high-level concepts. Specifically, we find a single unit which performs sentiment analysis. These representations, learned in an unsupervised manner, achieve state of the art on the binary subset of the Stanford Sentiment Treebank. They are also very data efficient. When using only a handful of labeled examples, our approach matches the performance of strong baselines trained on full datasets. We also demonstrate the sentiment unit has a direct influence on the generative process of the model. Simply fixing its value to be positive or negative generates samples with the corresponding positive or negative sentiment.",
+   "comment": null,
+   "url": "https://arxiv.org/abs/1704.01444",
+   "latest_version_upstream": 2,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:1704.05796",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "1704.05796"
+   },
+   "title": "Network Dissection: Quantifying Interpretability of Deep Visual Representations",
+   "authors": [
+    "David Bau",
+    "Bolei Zhou",
+    "Aditya Khosla",
+    "Aude Oliva",
+    "Antonio Torralba"
+   ],
+   "year": 2017,
+   "abstract": "We propose a general framework called Network Dissection for quantifying the interpretability of latent representations of CNNs by evaluating the alignment between individual hidden units and a set of semantic concepts. Given any CNN model, the proposed method draws on a broad data set of visual concepts to score the semantics of hidden units at each intermediate convolutional layer. The units with semantics are given labels across a range of objects, parts, scenes, textures, materials, and colors. We use the proposed method to test the hypothesis that interpretability of units is equivalent to random linear combinations of units, then we apply our method to compare the latent representations of various networks when trained to solve different supervised and self-supervised training tasks. We further analyze the effect of training iterations, compare networks trained with different initializations, examine the impact of network depth and width, and measure the effect of dropout and batch normalization on the interpretability of deep visual representations. We demonstrate that the proposed method can shed light on characteristics of CNN models and training methods that go beyond measurements of their discriminative power.",
+   "comment": "First two authors contributed equally. Oral presentation at CVPR 2017",
+   "url": "https://arxiv.org/abs/1704.05796",
+   "latest_version_upstream": 1,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:1705.07874",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "1705.07874"
+   },
+   "title": "A Unified Approach to Interpreting Model Predictions",
+   "authors": [
+    "Scott Lundberg",
+    "Su-In Lee"
+   ],
+   "year": 2017,
+   "abstract": "Understanding why a model makes a certain prediction can be as crucial as the prediction's accuracy in many applications. However, the highest accuracy for large modern datasets is often achieved by complex models that even experts struggle to interpret, such as ensemble or deep learning models, creating a tension between accuracy and interpretability. In response, various methods have recently been proposed to help users interpret the predictions of complex models, but it is often unclear how these methods are related and when one method is preferable over another. To address this problem, we present a unified framework for interpreting predictions, SHAP (SHapley Additive exPlanations). SHAP assigns each feature an importance value for a particular prediction. Its novel components include: (1) the identification of a new class of additive feature importance measures, and (2) theoretical results showing there is a unique solution in this class with a set of desirable properties. The new class unifies six existing methods, notable because several recent methods in the class lack the proposed desirable properties. Based on insights from this unification, we present new methods that show improved computational performance and/or better consistency with human intuition than previous approaches.",
+   "comment": "To appear in NIPS 2017",
+   "url": "https://arxiv.org/abs/1705.07874",
+   "latest_version_upstream": 2,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:1902.10186",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "1902.10186"
+   },
+   "title": "Attention is not Explanation",
+   "authors": [
+    "Sarthak Jain",
+    "Byron C. Wallace"
+   ],
+   "year": 2019,
+   "abstract": "Attention mechanisms have seen wide adoption in neural NLP models. In addition to improving predictive performance, these are often touted as affording transparency: models equipped with attention provide a distribution over attended-to input units, and this is often presented (at least implicitly) as communicating the relative importance of inputs. However, it is unclear what relationship exists between attention weights and model outputs. In this work, we perform extensive experiments across a variety of NLP tasks that aim to assess the degree to which attention weights provide meaningful `explanations' for predictions. We find that they largely do not. For example, learned attention weights are frequently uncorrelated with gradient-based measures of feature importance, and one can identify very different attention distributions that nonetheless yield equivalent predictions. Our findings show that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Code for all experiments is available at https://github.com/successar/AttentionExplanation.",
+   "comment": "Accepted as NAACL 2019 Long Paper",
+   "url": "https://arxiv.org/abs/1902.10186",
+   "latest_version_upstream": 3,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:1905.10650",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "1905.10650"
+   },
+   "title": "Are Sixteen Heads Really Better than One?",
+   "authors": [
+    "Paul Michel",
+    "Omer Levy",
+    "Graham Neubig"
+   ],
+   "year": 2019,
+   "abstract": "Attention is a powerful and ubiquitous mechanism for allowing neural models to focus on particular salient pieces of information by taking their weighted average when making predictions. In particular, multi-headed attention is a driving force behind many recent state-of-the-art NLP models such as Transformer-based MT models and BERT. These models apply multiple attention mechanisms in parallel, with each attention \"head\" potentially focusing on different parts of the input, which makes it possible to express sophisticated functions beyond the simple weighted average. In this paper we make the surprising observation that even if models have been trained using multiple heads, in practice, a large percentage of attention heads can be removed at test time without significantly impacting performance. In fact, some layers can even be reduced to a single head. We further examine greedy algorithms for pruning down models, and the potential speed, memory efficiency, and accuracy improvements obtainable therefrom. Finally, we analyze the results with respect to which parts of the model are more reliant on having multiple heads, and provide precursory evidence that training dynamics play a role in the gains provided by multi-head attention.",
+   "comment": "NeurIPS 2019",
+   "url": "https://arxiv.org/abs/1905.10650",
+   "latest_version_upstream": 3,
+   "versions": [
+    {
+     "version": "v1",
+     "date": "25 May 2019",
+     "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+     "version": "v2",
+     "date": "1 Jul 2019",
+     "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    },
+    {
+     "version": "v3",
+     "date": "4 Nov 2019",
+     "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    }
+   ]
+  },
+  {
+   "record_id": "preprints:1909.03368",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "1909.03368"
+   },
+   "title": "Designing and Interpreting Probes with Control Tasks",
+   "authors": [
+    "John Hewitt",
+    "Percy Liang"
+   ],
+   "year": 2019,
+   "abstract": "Probes, supervised models trained to predict properties (like parts-of-speech) from representations (like ELMo), have achieved high accuracy on a range of linguistic tasks. But does this mean that the representations encode linguistic structure or just that the probe has learned the linguistic task? In this paper, we propose control tasks, which associate word types with random outputs, to complement linguistic tasks. By construction, these tasks can only be learned by the probe itself. So a good probe, (one that reflects the representation), should be selective, achieving high linguistic task accuracy and low control task accuracy. The selectivity of a probe puts linguistic task accuracy in context with the probe's capacity to memorize from word types. We construct control tasks for English part-of-speech tagging and dependency edge prediction, and show that popular probes on ELMo representations are not selective. We also find that dropout, commonly used to control probe complexity, is ineffective for improving selectivity of MLPs, but that other forms of regularization are effective. Finally, we find that while probes on the first layer of ELMo yield slightly better part-of-speech tagging accuracy than the second, probes on the second layer are substantially more selective, which raises the question of which layer better represents parts-of-speech.",
+   "comment": "EMNLP 2019",
+   "url": "https://arxiv.org/abs/1909.03368",
+   "latest_version_upstream": 1,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2001.08361",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2001.08361"
+   },
+   "title": "Scaling Laws for Neural Language Models",
+   "authors": [
+    "Jared Kaplan",
+    "Sam McCandlish",
+    "Tom Henighan",
+    "Tom B. Brown",
+    "Benjamin Chess",
+    "Rewon Child",
+    "Scott Gray",
+    "Alec Radford",
+    "Jeffrey Wu",
+    "Dario Amodei"
+   ],
+   "year": 2020,
+   "abstract": "We study empirical scaling laws for language model performance on the cross-entropy loss. The loss scales as a power-law with model size, dataset size, and the amount of compute used for training, with some trends spanning more than seven orders of magnitude. Other architectural details such as network width or depth have minimal effects within a wide range. Simple equations govern the dependence of overfitting on model/dataset size and the dependence of training speed on model size. These relationships allow us to determine the optimal allocation of a fixed compute budget. Larger models are significantly more sample-efficient, such that optimally compute-efficient training involves training very large models on a relatively modest amount of data and stopping significantly before convergence.",
+   "comment": "19 pages, 15 figures",
+   "url": "https://arxiv.org/abs/2001.08361",
+   "latest_version_upstream": 1,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2009.03300",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2009.03300"
+   },
+   "title": "Measuring Massive Multitask Language Understanding",
+   "authors": [
+    "Dan Hendrycks",
+    "Collin Burns",
+    "Steven Basart",
+    "Andy Zou",
+    "Mantas Mazeika",
+    "Dawn Song",
+    "Jacob Steinhardt"
+   ],
+   "year": 2020,
+   "abstract": "We propose a new test to measure a text model's multitask accuracy. The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more. To attain high accuracy on this test, models must possess extensive world knowledge and problem solving ability. We find that while most recent models have near random-chance accuracy, the very largest GPT-3 model improves over random chance by almost 20 percentage points on average. However, on every one of the 57 tasks, the best models still need substantial improvements before they can reach expert-level accuracy. Models also have lopsided performance and frequently do not know when they are wrong. Worse, they still have near-random accuracy on some socially important subjects such as morality and law. By comprehensively evaluating the breadth and depth of a model's academic and professional understanding, our test can be used to analyze models across many tasks and to identify important shortcomings.",
+   "comment": "ICLR 2021; the test and code is available at https://github.com/hendrycks/test",
+   "url": "https://arxiv.org/abs/2009.03300",
+   "latest_version_upstream": 3,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2012.14913",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2012.14913"
+   },
+   "title": "Transformer Feed-Forward Layers Are Key-Value Memories",
+   "authors": [
+    "Mor Geva",
+    "Roei Schuster",
+    "Jonathan Berant",
+    "Omer Levy"
+   ],
+   "year": 2020,
+   "abstract": "Feed-forward layers constitute two-thirds of a transformer model's parameters, yet their role in the network remains under-explored. We show that feed-forward layers in transformer-based language models operate as key-value memories, where each key correlates with textual patterns in the training examples, and each value induces a distribution over the output vocabulary. Our experiments show that the learned patterns are human-interpretable, and that lower layers tend to capture shallow patterns, while upper layers learn more semantic ones. The values complement the keys' input patterns by inducing output distributions that concentrate probability mass on tokens likely to appear immediately after each pattern, particularly in the upper layers. Finally, we demonstrate that the output of a feed-forward layer is a composition of its memories, which is subsequently refined throughout the model's layers via residual connections to produce the final output distribution.",
+   "comment": "EMNLP 2021",
+   "url": "https://arxiv.org/abs/2012.14913",
+   "latest_version_upstream": 2,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2106.06981",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2106.06981"
+   },
+   "title": "Thinking Like Transformers",
+   "authors": [
+    "Gail Weiss",
+    "Yoav Goldberg",
+    "Eran Yahav"
+   ],
+   "year": 2021,
+   "abstract": "What is the computational model behind a Transformer? Where recurrent neural networks have direct parallels in finite state machines, allowing clear discussion and thought around architecture variants or trained models, Transformers have no such familiar parallel. In this paper we aim to change that, proposing a computational model for the transformer-encoder in the form of a programming language. We map the basic components of a transformer-encoder -- attention and feed-forward computation -- into simple primitives, around which we form a programming language: the Restricted Access Sequence Processing Language (RASP). We show how RASP can be used to program solutions to tasks that could conceivably be learned by a Transformer, and how a Transformer can be trained to mimic a RASP solution. In particular, we provide RASP programs for histograms, sorting, and Dyck-languages. We further use our model to relate their difficulty in terms of the number of required layers and attention heads: analyzing a RASP program implies a maximum number of heads and layers necessary to encode a task in a transformer. Finally, we see how insights gained from our abstraction might be used to explain phenomena seen in recent works.",
+   "comment": "ICML 2021",
+   "url": "https://arxiv.org/abs/2106.06981",
+   "latest_version_upstream": 2,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2106.09685",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2106.09685"
+   },
+   "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+   "authors": [
+    "Edward J. Hu",
+    "Yelong Shen",
+    "Phillip Wallis",
+    "Zeyuan Allen-Zhu",
+    "Yuanzhi Li",
+    "Shean Wang",
+    "Lu Wang",
+    "Weizhu Chen"
+   ],
+   "year": 2021,
+   "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.",
+   "comment": "Draft V2 includes better baselines, experiments on GLUE, and more on adapter latency",
+   "url": "https://arxiv.org/abs/2106.09685",
+   "latest_version_upstream": 2,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2202.05262",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2202.05262"
+   },
+   "title": "Locating and Editing Factual Associations in GPT",
+   "authors": [
+    "Kevin Meng",
+    "David Bau",
+    "Alex Andonian",
+    "Yonatan Belinkov"
+   ],
+   "year": 2022,
+   "abstract": "We analyze the storage and recall of factual associations in autoregressive transformer language models, finding evidence that these associations correspond to localized, directly-editable computations. We first develop a causal intervention for identifying neuron activations that are decisive in a model's factual predictions. This reveals a distinct set of steps in middle-layer feed-forward modules that mediate factual predictions while processing subject tokens. To test our hypothesis that these computations correspond to factual association recall, we modify feed-forward weights to update specific factual associations using Rank-One Model Editing (ROME). We find that ROME is effective on a standard zero-shot relation extraction (zsRE) model-editing task, comparable to existing methods. To perform a more sensitive evaluation, we also evaluate ROME on a new dataset of counterfactual assertions, on which it simultaneously maintains both specificity and generalization, whereas other methods sacrifice one or another. Our results confirm an important role for mid-layer feed-forward modules in storing factual associations and suggest that direct manipulation of computational mechanisms may be a feasible approach for model editing. The code, dataset, visualizations, and an interactive demo notebook are available at https://rome.baulab.info/",
+   "comment": "NeurIPS 2022. 35 pages, 30 figures. Code and data at https://rome.baulab.info/",
+   "url": "https://arxiv.org/abs/2202.05262",
+   "latest_version_upstream": 5,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2203.15556",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2203.15556"
+   },
+   "title": "Training Compute-Optimal Large Language Models",
+   "authors": [
+    "Jordan Hoffmann",
+    "Sebastian Borgeaud",
+    "Arthur Mensch",
+    "Elena Buchatskaya",
+    "Trevor Cai",
+    "Eliza Rutherford",
+    "Diego de Las Casas",
+    "Lisa Anne Hendricks",
+    "Johannes Welbl",
+    "Aidan Clark",
+    "Tom Hennigan",
+    "Eric Noland",
+    "Katie Millican",
+    "George van den Driessche",
+    "Bogdan Damoc",
+    "Aurelia Guy",
+    "Simon Osindero",
+    "Karen Simonyan",
+    "Erich Elsen",
+    "Jack W. Rae",
+    "Oriol Vinyals",
+    "Laurent Sifre"
+   ],
+   "year": 2022,
+   "abstract": "We investigate the optimal model size and number of tokens for training a transformer language model under a given compute budget. We find that current large language models are significantly undertrained, a consequence of the recent focus on scaling language models whilst keeping the amount of training data constant. By training over 400 language models ranging from 70 million to over 16 billion parameters on 5 to 500 billion tokens, we find that for compute-optimal training, the model size and the number of training tokens should be scaled equally: for every doubling of model size the number of training tokens should also be doubled. We test this hypothesis by training a predicted compute-optimal model, Chinchilla, that uses the same compute budget as Gopher but with 70B parameters and 4$\\times$ more more data. Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks. This also means that Chinchilla uses substantially less compute for fine-tuning and inference, greatly facilitating downstream usage. As a highlight, Chinchilla reaches a state-of-the-art average accuracy of 67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher.",
+   "comment": null,
+   "url": "https://arxiv.org/abs/2203.15556",
+   "latest_version_upstream": 1,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2205.14135",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2205.14135"
+   },
+   "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+   "authors": [
+    "Tri Dao",
+    "Daniel Y. Fu",
+    "Stefano Ermon",
+    "Atri Rudra",
+    "Christopher Ré"
+   ],
+   "year": 2022,
+   "abstract": "Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length. Approximate attention methods have attempted to address this problem by trading off model quality to reduce the compute complexity, but often do not achieve wall-clock speedup. We argue that a missing principle is making attention algorithms IO-aware -- accounting for reads and writes between levels of GPU memory. We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM. We analyze the IO complexity of FlashAttention, showing that it requires fewer HBM accesses than standard attention, and is optimal for a range of SRAM sizes. We also extend FlashAttention to block-sparse attention, yielding an approximate attention algorithm that is faster than any existing approximate attention method. FlashAttention trains Transformers faster than existing baselines: 15% end-to-end wall-clock speedup on BERT-large (seq. length 512) compared to the MLPerf 1.1 training speed record, 3$\\times$ speedup on GPT-2 (seq. length 1K), and 2.4$\\times$ speedup on long-range arena (seq. length 1K-4K). FlashAttention and block-sparse FlashAttention enable longer context in Transformers, yielding higher quality models (0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification) and entirely new capabilities: the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy).",
+   "comment": null,
+   "url": "https://arxiv.org/abs/2205.14135",
+   "latest_version_upstream": 2,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2207.13243",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2207.13243"
+   },
+   "title": "Toward Transparent AI: A Survey on Interpreting the Inner Structures of Deep Neural Networks",
+   "authors": [
+    "Tilman Räuker",
+    "Anson Ho",
+    "Stephen Casper",
+    "Dylan Hadfield-Menell"
+   ],
+   "year": 2022,
+   "abstract": "The last decade of machine learning has seen drastic increases in scale and capabilities. Deep neural networks (DNNs) are increasingly being deployed in the real world. However, they are difficult to analyze, raising concerns about using them without a rigorous understanding of how they function. Effective tools for interpreting them will be important for building more trustworthy AI by helping to identify problems, fix bugs, and improve basic understanding. In particular, \"inner\" interpretability techniques, which focus on explaining the internal components of DNNs, are well-suited for developing a mechanistic understanding, guiding manual modifications, and reverse engineering solutions. Much recent work has focused on DNN interpretability, and rapid progress has thus far made a thorough systematization of methods difficult. In this survey, we review over 300 works with a focus on inner interpretability tools. We introduce a taxonomy that classifies methods by what part of the network they help to explain (weights, neurons, subnetworks, or latent representations) and whether they are implemented during (intrinsic) or after (post hoc) training. To our knowledge, we are also the first to survey a number of connections between interpretability research and work in adversarial robustness, continual learning, modularity, network compression, and studying the human visual system. We discuss key challenges and argue that the status quo in interpretability research is largely unproductive. Finally, we highlight the importance of future work that emphasizes diagnostics, debugging, adversaries, and benchmarking in order to make interpretability tools more useful to engineers in practical applications.",
+   "comment": null,
+   "url": "https://arxiv.org/abs/2207.13243",
+   "latest_version_upstream": 6,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2209.10652",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2209.10652"
+   },
+   "title": "Toy Models of Superposition",
+   "authors": [
+    "Nelson Elhage",
+    "Tristan Hume",
+    "Catherine Olsson",
+    "Nicholas Schiefer",
+    "Tom Henighan",
+    "Shauna Kravec",
+    "Zac Hatfield-Dodds",
+    "Robert Lasenby",
+    "Dawn Drain",
+    "Carol Chen",
+    "Roger Grosse",
+    "Sam McCandlish",
+    "Jared Kaplan",
+    "Dario Amodei",
+    "Martin Wattenberg",
+    "Christopher Olah"
+   ],
+   "year": 2022,
+   "abstract": "Neural networks often pack many unrelated concepts into a single neuron - a puzzling phenomenon known as 'polysemanticity' which makes interpretability much more challenging. This paper provides a toy model where polysemanticity can be fully understood, arising as a result of models storing additional sparse features in \"superposition.\" We demonstrate the existence of a phase change, a surprising connection to the geometry of uniform polytopes, and evidence of a link to adversarial examples. We also discuss potential implications for mechanistic interpretability.",
+   "comment": "Also available at https://transformer-circuits.pub/2022/toy_model/index.html",
+   "url": "https://arxiv.org/abs/2209.10652",
+   "latest_version_upstream": 1,
+   "versions": [
+    {
+     "version": "v1",
+     "date": "21 Sep 2022",
+     "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    }
+   ]
+  },
+  {
+   "record_id": "preprints:2209.11895",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2209.11895"
+   },
+   "title": "In-context Learning and Induction Heads",
+   "authors": [
+    "Catherine Olsson",
+    "Nelson Elhage",
+    "Neel Nanda",
+    "Nicholas Joseph",
+    "Nova DasSarma",
+    "Tom Henighan",
+    "Ben Mann",
+    "Amanda Askell",
+    "Yuntao Bai",
+    "Anna Chen",
+    "Tom Conerly",
+    "Dawn Drain",
+    "Deep Ganguli",
+    "Zac Hatfield-Dodds",
+    "Danny Hernandez",
+    "Scott Johnston",
+    "Andy Jones",
+    "Jackson Kernion",
+    "Liane Lovitt",
+    "Kamal Ndousse",
+    "Dario Amodei",
+    "Tom Brown",
+    "Jack Clark",
+    "Jared Kaplan",
+    "Sam McCandlish",
+    "Chris Olah"
+   ],
+   "year": 2022,
+   "abstract": "\"Induction heads\" are attention heads that implement a simple algorithm to complete token sequences like [A][B] ... [A] -> [B]. In this work, we present preliminary and indirect evidence for a hypothesis that induction heads might constitute the mechanism for the majority of all \"in-context learning\" in large transformer models (i.e. decreasing loss at increasing token indices). We find that induction heads develop at precisely the same point as a sudden sharp increase in in-context learning ability, visible as a bump in the training loss. We present six complementary lines of evidence, arguing that induction heads may be the mechanistic source of general in-context learning in transformer models of any size. For small attention-only models, we present strong, causal evidence; for larger models with MLPs, we present correlational evidence.",
+   "comment": null,
+   "url": "https://arxiv.org/abs/2209.11895",
+   "latest_version_upstream": 1,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2210.13382",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2210.13382"
+   },
+   "title": "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task",
+   "authors": [
+    "Kenneth Li",
+    "Aspen K. Hopkins",
+    "David Bau",
+    "Fernanda Viégas",
+    "Hanspeter Pfister",
+    "Martin Wattenberg"
+   ],
+   "year": 2022,
+   "abstract": "Language models show a surprising range of capabilities, but the source of their apparent competence is unclear. Do these networks just memorize a collection of surface statistics, or do they rely on internal representations of the process that generates the sequences they see? We investigate this question by applying a variant of the GPT model to the task of predicting legal moves in a simple board game, Othello. Although the network has no a priori knowledge of the game or its rules, we uncover evidence of an emergent nonlinear internal representation of the board state. Interventional experiments indicate this representation can be used to control the output of the network and create \"latent saliency maps\" that can help explain predictions in human terms.",
+   "comment": "ICLR 2023 oral (notable-top-5%): https://openreview.net/forum?id=DeG07_TcZvT ; code: https://github.com/likenneth/othello_world",
+   "url": "https://arxiv.org/abs/2210.13382",
+   "latest_version_upstream": 5,
+   "versions": [
+    {
+     "version": "v1",
+     "date": "24 Oct 2022",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v2",
+     "date": "25 Oct 2022",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v3",
+     "date": "25 Jan 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v4",
+     "date": "27 Feb 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v5",
+     "date": "26 Jun 2024",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
+  },
+  {
+   "record_id": "preprints:2211.00593",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2211.00593"
+   },
+   "title": "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small",
+   "authors": [
+    "Kevin Wang",
+    "Alexandre Variengien",
+    "Arthur Conmy",
+    "Buck Shlegeris",
+    "Jacob Steinhardt"
+   ],
+   "year": 2022,
+   "abstract": "Research in mechanistic interpretability seeks to explain behaviors of machine learning models in terms of their internal components. However, most previous work either focuses on simple behaviors in small models, or describes complicated behaviors in larger models with broad strokes. In this work, we bridge this gap by presenting an explanation for how GPT-2 small performs a natural language task called indirect object identification (IOI). Our explanation encompasses 26 attention heads grouped into 7 main classes, which we discovered using a combination of interpretability approaches relying on causal interventions. To our knowledge, this investigation is the largest end-to-end attempt at reverse-engineering a natural behavior \"in the wild\" in a language model. We evaluate the reliability of our explanation using three quantitative criteria--faithfulness, completeness and minimality. Though these criteria support our explanation, they also point to remaining gaps in our understanding. Our work provides evidence that a mechanistic understanding of large ML models is feasible, opening opportunities to scale our understanding to both larger models and more complex tasks.",
+   "comment": null,
+   "url": "https://arxiv.org/abs/2211.00593",
+   "latest_version_upstream": 1,
+   "versions": [
+    {
+     "version": "v1",
+     "date": "1 Nov 2022",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
+  },
+  {
+   "record_id": "preprints:2301.05062",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2301.05062"
+   },
+   "title": "Tracr: Compiled Transformers as a Laboratory for Interpretability",
+   "authors": [
+    "David Lindner",
+    "János Kramár",
+    "Sebastian Farquhar",
+    "Matthew Rahtz",
+    "Thomas McGrath",
+    "Vladimir Mikulik"
+   ],
+   "year": 2023,
+   "abstract": "We show how to \"compile\" human-readable programs into standard decoder-only transformer models. Our compiler, Tracr, generates models with known structure. This structure can be used to design experiments. For example, we use it to study \"superposition\" in transformers that execute multi-step algorithms. Additionally, the known structure of Tracr-compiled models can serve as ground-truth for evaluating interpretability methods. Commonly, because the \"programs\" learned by transformers are unknown it is unclear whether an interpretation succeeded. We demonstrate our approach by implementing and examining programs including computing token frequencies, sorting, and parenthesis checking. We provide an open-source implementation of Tracr at https://github.com/google-deepmind/tracr.",
+   "comment": "Presented at NeurIPS 2023 (Spotlight)",
+   "url": "https://arxiv.org/abs/2301.05062",
+   "latest_version_upstream": 5,
+   "versions": [
+    {
+     "version": "v1",
+     "date": "12 Jan 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v2",
+     "date": "21 Feb 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v3",
+     "date": "22 Feb 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v4",
+     "date": "7 Jun 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v5",
+     "date": "3 Nov 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
+  },
+  {
+   "record_id": "preprints:2301.05217",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2301.05217"
+   },
+   "title": "Progress measures for grokking via mechanistic interpretability",
+   "authors": [
+    "Neel Nanda",
+    "Lawrence Chan",
+    "Tom Lieberum",
+    "Jess Smith",
+    "Jacob Steinhardt"
+   ],
+   "year": 2023,
+   "abstract": "Neural networks often exhibit emergent behavior, where qualitatively new capabilities arise from scaling up the amount of parameters, training data, or training steps. One approach to understanding emergence is to find continuous \\textit{progress measures} that underlie the seemingly discontinuous qualitative changes. We argue that progress measures can be found via mechanistic interpretability: reverse-engineering learned behaviors into their individual components. As a case study, we investigate the recently-discovered phenomenon of ``grokking'' exhibited by small transformers trained on modular addition tasks. We fully reverse engineer the algorithm learned by these networks, which uses discrete Fourier transforms and trigonometric identities to convert addition to rotation about a circle. We confirm the algorithm by analyzing the activations and weights and by performing ablations in Fourier space. Based on this understanding, we define progress measures that allow us to study the dynamics of training and split training into three continuous phases: memorization, circuit formation, and cleanup. Our results show that grokking, rather than being a sudden shift, arises from the gradual amplification of structured mechanisms encoded in the weights, followed by the later removal of memorizing components.",
+   "comment": "10 page main body, 2 page references, 24 page appendix",
+   "url": "https://arxiv.org/abs/2301.05217",
+   "latest_version_upstream": 3,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2304.14997",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2304.14997"
+   },
+   "title": "Towards Automated Circuit Discovery for Mechanistic Interpretability",
+   "authors": [
+    "Arthur Conmy",
+    "Augustine N. Mavor-Parker",
+    "Aengus Lynch",
+    "Stefan Heimersheim",
+    "Adrià Garriga-Alonso"
+   ],
+   "year": 2023,
+   "abstract": "Through considerable effort and intuition, several recent works have reverse-engineered nontrivial behaviors of transformer models. This paper systematizes the mechanistic interpretability process they followed. First, researchers choose a metric and dataset that elicit the desired model behavior. Then, they apply activation patching to find which abstract neural network units are involved in the behavior. By varying the dataset, metric, and units under investigation, researchers can understand the functionality of each component. We automate one of the process' steps: to identify the circuit that implements the specified behavior in the model's computational graph. We propose several algorithms and reproduce previous interpretability results to validate them. For example, the ACDC algorithm rediscovered 5/5 of the component types in a circuit in GPT-2 Small that computes the Greater-Than operation. ACDC selected 68 of the 32,000 edges in GPT-2 Small, all of which were manually found by previous work. Our code is available at https://github.com/ArthurConmy/Automatic-Circuit-Discovery.",
+   "comment": "NeurIPS 2023 Spotlight",
+   "url": "https://arxiv.org/abs/2304.14997",
+   "latest_version_upstream": 4,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2309.00941",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2309.00941"
+   },
+   "title": "Emergent Linear Representations in World Models of Self-Supervised Sequence Models",
+   "authors": [
+    "Neel Nanda",
+    "Andrew Lee",
+    "Martin Wattenberg"
+   ],
+   "year": 2023,
+   "abstract": "How do sequence models represent their decision-making process? Prior work suggests that Othello-playing neural network learned nonlinear models of the board state (Li et al., 2023). In this work, we provide evidence of a closely related linear representation of the board. In particular, we show that probing for \"my colour\" vs. \"opponent's colour\" may be a simple yet powerful way to interpret the model's internal state. This precise understanding of the internal representations allows us to control the model's behaviour with simple vector arithmetic. Linear representations enable significant interpretability progress, which we demonstrate with further exploration of how the world model is computed.",
+   "comment": null,
+   "url": "https://arxiv.org/abs/2309.00941",
+   "latest_version_upstream": 2,
+   "versions": [
+    {
+     "version": "v1",
+     "date": "2 Sep 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v2",
+     "date": "7 Sep 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
+  },
+  {
+   "record_id": "preprints:2309.08600",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2309.08600"
+   },
+   "title": "Sparse Autoencoders Find Highly Interpretable Features in Language Models",
+   "authors": [
+    "Hoagy Cunningham",
+    "Aidan Ewart",
+    "Logan Riggs",
+    "Robert Huben",
+    "Lee Sharkey"
+   ],
+   "year": 2023,
+   "abstract": "One of the roadblocks to a better understanding of neural networks' internals is \\textit{polysemanticity}, where neurons appear to activate in multiple, semantically distinct contexts. Polysemanticity prevents us from identifying concise, human-understandable explanations for what neural networks are doing internally. One hypothesised cause of polysemanticity is \\textit{superposition}, where neural networks represent more features than they have neurons by assigning features to an overcomplete set of directions in activation space, rather than to individual neurons. Here, we attempt to identify those directions, using sparse autoencoders to reconstruct the internal activations of a language model. These autoencoders learn sets of sparsely activating features that are more interpretable and monosemantic than directions identified by alternative approaches, where interpretability is measured by automated methods. Moreover, we show that with our learned set of features, we can pinpoint the features that are causally responsible for counterfactual behaviour on the indirect object identification task \\citep{wang2022interpretability} to a finer degree than previous decompositions. This work indicates that it is possible to resolve superposition in language models using a scalable, unsupervised method. Our method may serve as a foundation for future mechanistic interpretability work, which we hope will enable greater model transparency and steerability.",
+   "comment": "20 pages, 18 figures, 2 tables",
+   "url": "https://arxiv.org/abs/2309.08600",
+   "latest_version_upstream": 3,
+   "versions": [
+    {
+     "version": "v1",
+     "date": "15 Sep 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v2",
+     "date": "19 Sep 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+     "version": "v3",
+     "date": "4 Oct 2023",
+     "license": "http://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
+  },
+  {
+   "record_id": "preprints:2402.17700",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2402.17700"
+   },
+   "title": "RAVEL: Evaluating Interpretability Methods on Disentangling Language Model Representations",
+   "authors": [
+    "Jing Huang",
+    "Zhengxuan Wu",
+    "Christopher Potts",
+    "Mor Geva",
+    "Atticus Geiger"
+   ],
+   "year": 2024,
+   "abstract": "Individual neurons participate in the representation of multiple high-level concepts. To what extent can different interpretability methods successfully disentangle these roles? To help address this question, we introduce RAVEL (Resolving Attribute-Value Entanglements in Language Models), a dataset that enables tightly controlled, quantitative comparisons between a variety of existing interpretability methods. We use the resulting conceptual framework to define the new method of Multi-task Distributed Alignment Search (MDAS), which allows us to find distributed representations satisfying multiple causal criteria. With Llama2-7B as the target language model, MDAS achieves state-of-the-art results on RAVEL, demonstrating the importance of going beyond neuron-level analyses to identify features distributed across activations. We release our benchmark at https://github.com/explanare/ravel.",
+   "comment": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024)",
+   "url": "https://arxiv.org/abs/2402.17700",
+   "latest_version_upstream": 2,
+   "versions": []
+  },
+  {
+   "record_id": "preprints:2404.14082",
+   "source": "preprints",
+   "identifiers": {
+    "arxiv": "2404.14082"
+   },
+   "title": "Mechanistic Interpretability for AI Safety -- A Review",
+   "authors": [
+    "Leonard Bereska",
+    "Efstratios Gavves"
+   ],
+   "year": 2024,
+   "abstract": "Understanding AI systems' inner workings is critical for ensuring value alignment and safety. This review explores mechanistic interpretability: reverse engineering the computational mechanisms and representations learned by neural networks into human-understandable algorithms and concepts to provide a granular, causal understanding. We establish foundational concepts such as features encoding knowledge within neural activations and hypotheses about their representation and computation. We survey methodologies for causally dissecting model behaviors and assess the relevance of mechanistic interpretability to AI safety. We examine benefits in understanding, control, alignment, and risks such as capability gains and dual-use concerns. We investigate challenges surrounding scalability, automation, and comprehensive interpretation. We advocate for clarifying concepts, setting standards, and scaling techniques to handle complex models and behaviors and expand to domains such as vision and reinforcement learning. Mechanistic interpretability could help prevent catastrophic outcomes as AI systems become more powerful and inscrutable.",
+   "comment": "Accepted to TMLR; for an HTML version, visit https://leonardbereska.github.io/blog/2024/mechinterpreview/",
+   "url": "https://arxiv.org/abs/2404.14082",
+   "latest_version_upstream": 3,
+   "versions": [
+    {
+     "version": "v1",
+     "date": "22 Apr 2024",
+     "license": "http://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+     "version": "v2",
+     "date": "25 Jul 2024",
+     "license": "http://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+     "version": "v3",
+     "date": "23 Aug 2024",
+     "license": "http://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   ]
+  },
+  {
+   "record_id": "proceedings:2023.blackboxnlp-1.2",
+   "source": "proceedings",
+   "identifiers": {
+    "acl": "2023.blackboxnlp-1.2",
+    "doi": "10.18653/v1/2023.blackboxnlp-1.2"
+   },
+   "title": "Emergent Linear Representations in World Models of Self-Supervised Sequence Models",
+   "authors": [
+    "Neel Nanda",
+    "Andrew Lee",
+    "Martin Wattenberg"
+   ],
+   "year": 2023,
+   "venue": "Proceedings of the 6th BlackboxNLP Workshop: Analyzing and Interpreting Neural Networks for NLP",
+   "pages": "16--30",
+   "abstract": "How do sequence models represent their decision-making process? Prior work suggests that Othello-playing neural network learned nonlinear models of the board state (Li et al., 2023). In this work, we provide evidence of a closely related linear representation of the board. In particular, we show that probing for \"my colour\" vs. \"opponent's colour\" may be a simple yet powerful way to interpret the model's internal state. This precise understanding of the internal representations allows us to control the model's behaviour with simple vector arithmetic. Linear representations enable significant interpretability progress, which we demonstrate with further exploration of how the world model is computed.",
+   "url": "https://aclanthology.org/2023.blackboxnlp-1.2/",
+   "versions": [
+    {
+     "version": "proceedings",
+     "date": "None 2023",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
+  },
+  {
+   "record_id": "proceedings:N19-1419",
+   "source": "proceedings",
+   "identifiers": {
+    "acl": "N19-1419",
+    "doi": "10.18653/v1/N19-1419"
+   },
+   "title": "A Structural Probe for Finding Syntax in Word Representations",
+   "authors": [
+    "John Hewitt",
+    "Christopher D. Manning"
+   ],
+   "year": 2019,
+   "venue": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)",
+   "pages": "4129--4138",
+   "abstract": "Recent work has improved our ability to detect linguistic knowledge in word representations. However, current methods for detecting syntactic knowledge do not test whether syntax trees are represented in their entirety. In this work, we propose a structural probe, which evaluates whether syntax trees are embedded in a linear transformation of a neural network’s word representation space. The probe identiﬁes a linear transformation under which squared L2 distance encodes the distance between words in the parse tree, and one in which squared L2 norm encodes depth in the parse tree. Using our probe, we show that such transformations exist for both ELMo and BERT but not in baselines, providing evidence that entire syntax trees are embedded implicitly in deep models’ vector geometry.",
+   "url": "https://aclanthology.org/N19-1419/",
+   "versions": [
+    {
+     "version": "proceedings",
+     "date": "None 2019",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
+  }
+ ]
+}

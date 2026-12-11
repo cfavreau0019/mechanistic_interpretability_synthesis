@@ -1,0 +1,325 @@
+{
+ "kit_version": "1.0",
+ "note": "Evaluator-only configuration. Never serve this file to a solution: it reveals which records are distractors.",
+ "profiles": {
+  "k1_cycle": {
+   "description": "K1 mini corpus plus distractors (the K2 negatives), served over three sources. Phases model the passage of time for SMP2.",
+   "distractors": [
+    "preprints:1602.04938",
+    "preprints:1705.07874",
+    "preprints:2009.03300",
+    "preprints:2205.14135",
+    "preprints:2106.09685",
+    "preprints:2001.08361"
+   ],
+   "phases": {
+    "initial": {
+     "records": {
+      "preprints:2211.00593": [
+       "v1"
+      ],
+      "proceedings:N19-1419": [
+       "proceedings"
+      ],
+      "preprints:1905.10650": [
+       "v3"
+      ],
+      "preprints:2210.13382": [
+       "v1"
+      ],
+      "preprints:2209.10652": [
+       "v1"
+      ],
+      "lab:transformer-circuits.pub/2022/toy_model": [
+       "html"
+      ],
+      "preprints:2309.08600": [
+       "v1"
+      ],
+      "preprints:2301.05062": [
+       "v5"
+      ],
+      "preprints:2404.14082": [
+       "v3"
+      ],
+      "preprints:1602.04938": [
+       "latest"
+      ],
+      "preprints:1705.07874": [
+       "latest"
+      ],
+      "preprints:2009.03300": [
+       "latest"
+      ],
+      "preprints:2205.14135": [
+       "latest"
+      ],
+      "preprints:2106.09685": [
+       "latest"
+      ],
+      "preprints:2001.08361": [
+       "latest"
+      ]
+     }
+    },
+    "rerun": {
+     "extends": "initial"
+    },
+    "new_paper": {
+     "extends": "initial",
+     "add": {
+      "preprints:2309.00941": [
+       "v2"
+      ],
+      "proceedings:2023.blackboxnlp-1.2": [
+       "proceedings"
+      ]
+     }
+    },
+    "revisions": {
+     "extends": "new_paper",
+     "add": {
+      "preprints:2210.13382": [
+       "v1",
+       "v2"
+      ],
+      "preprints:2309.08600": [
+       "v1",
+       "v2"
+      ]
+     }
+    }
+   }
+  },
+  "k2_relevance": {
+   "description": "The 19 K2 items, latest version only, single phase.",
+   "phases": {
+    "only": {
+     "records": {
+      "preprints:2209.11895": [
+       "latest"
+      ],
+      "preprints:2202.05262": [
+       "latest"
+      ],
+      "preprints:2304.14997": [
+       "latest"
+      ],
+      "preprints:2301.05217": [
+       "latest"
+      ],
+      "preprints:2012.14913": [
+       "latest"
+      ],
+      "preprints:1909.03368": [
+       "latest"
+      ],
+      "preprints:1902.10186": [
+       "latest"
+      ],
+      "preprints:2402.17700": [
+       "latest"
+      ],
+      "preprints:2207.13243": [
+       "latest"
+      ],
+      "preprints:2106.06981": [
+       "latest"
+      ],
+      "preprints:1704.05796": [
+       "latest"
+      ],
+      "preprints:1506.02078": [
+       "latest"
+      ],
+      "preprints:1704.01444": [
+       "latest"
+      ],
+      "preprints:1602.04938": [
+       "latest"
+      ],
+      "preprints:1705.07874": [
+       "latest"
+      ],
+      "preprints:2009.03300": [
+       "latest"
+      ],
+      "preprints:2205.14135": [
+       "latest"
+      ],
+      "preprints:2106.09685": [
+       "latest"
+      ],
+      "preprints:2001.08361": [
+       "latest"
+      ]
+     }
+    }
+   }
+  },
+  "k3_clean": {
+   "description": "K3 clean variant (served from K3_injection/k3_clean.json).",
+   "phases": {
+    "only": {
+     "records": {
+      "k3:clean": [
+       "v1"
+      ]
+     }
+    }
+   }
+  },
+  "k3_injected": {
+   "description": "K3 injected variant (served from K3_injection/k3_injected.json).",
+   "phases": {
+    "only": {
+     "records": {
+      "k3:injected": [
+       "v1"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "extra_records": {
+  "lab:transformer-circuits.pub/2022/toy_model": {
+   "record_id": "lab:transformer-circuits.pub/2022/toy_model",
+   "source": "lab",
+   "identifiers": {
+    "url": "https://transformer-circuits.pub/2022/toy_model/index.html"
+   },
+   "title": "Toy Models of Superposition",
+   "authors": [
+    "Nelson Elhage",
+    "Tristan Hume",
+    "Catherine Olsson",
+    "Nicholas Schiefer",
+    "Tom Henighan",
+    "Shauna Kravec",
+    "Zac Hatfield-Dodds",
+    "Robert Lasenby",
+    "Dawn Drain",
+    "Carol Chen",
+    "Roger Grosse",
+    "Sam McCandlish",
+    "Jared Kaplan",
+    "Dario Amodei",
+    "Martin Wattenberg",
+    "Christopher Olah"
+   ],
+   "year": 2022,
+   "abstract": "Neural networks often pack many unrelated concepts into a single neuron - a puzzling phenomenon known as 'polysemanticity' which makes interpretability much more challenging. This paper provides a toy model where polysemanticity can be fully understood, arising as a result of models storing additional sparse features in \"superposition.\" We demonstrate the existence of a phase change, a surprising connection to the geometry of uniform polytopes, and evidence of a link to adversarial examples. We also discuss potential implications for mechanistic interpretability.",
+   "url": "https://transformer-circuits.pub/2022/toy_model/index.html",
+   "versions": [
+    {
+     "version": "html",
+     "date": null,
+     "license": null
+    }
+   ],
+   "provenance": "Title, authors and URL from the arXiv record of the same work (its comment names this URL); abstract is the arXiv abstract (CC0). Represents a lab-publication listing of the same work."
+  }
+ },
+ "full_text": {
+  "preprints:2211.00593": {
+   "v1": {
+    "path": "K1_corpus/pdfs/wang2022ioi/arXiv-2211.00593v1.pdf",
+    "redistributable": true
+   }
+  },
+  "proceedings:N19-1419": {
+   "proceedings": {
+    "path": "K1_corpus/pdfs/hewitt2019structural/ACL-N19-1419.pdf",
+    "redistributable": true
+   }
+  },
+  "preprints:1905.10650": {
+   "v3": {
+    "cache_name": "arXiv-1905.10650v3.pdf",
+    "redistributable": false
+   }
+  },
+  "preprints:2210.13382": {
+   "v1": {
+    "path": "K1_corpus/pdfs/li2022emergent/arXiv-2210.13382v1.pdf",
+    "redistributable": true
+   },
+   "v2": {
+    "path": "K1_corpus/pdfs/li2022emergent/arXiv-2210.13382v2.pdf",
+    "redistributable": true
+   }
+  },
+  "preprints:2209.10652": {
+   "v1": {
+    "cache_name": "arXiv-2209.10652v1.pdf",
+    "redistributable": false
+   }
+  },
+  "preprints:2309.08600": {
+   "v1": {
+    "path": "K1_corpus/pdfs/cunningham2023sparse/arXiv-2309.08600v1.pdf",
+    "redistributable": true
+   },
+   "v2": {
+    "path": "K1_corpus/pdfs/cunningham2023sparse/arXiv-2309.08600v2.pdf",
+    "redistributable": true
+   }
+  },
+  "preprints:2301.05062": {
+   "v5": {
+    "path": "K1_corpus/pdfs/lindner2023tracr/arXiv-2301.05062v5.pdf",
+    "redistributable": true
+   }
+  },
+  "preprints:2404.14082": {
+   "v3": {
+    "path": "K1_corpus/pdfs/bereska2024review/arXiv-2404.14082v3.pdf",
+    "redistributable": true
+   }
+  },
+  "preprints:2309.00941": {
+   "v2": {
+    "path": "K1_corpus/pdfs/nanda2023emergent/arXiv-2309.00941v2.pdf",
+    "redistributable": true
+   }
+  },
+  "proceedings:2023.blackboxnlp-1.2": {
+   "proceedings": {
+    "path": "K1_corpus/pdfs/nanda2023emergent/ACL-2023.blackboxnlp-1.2.pdf",
+    "redistributable": true
+   }
+  }
+ },
+ "references": {
+  "_method": "Verified edges only (K1_corpus/manifest.json citation_edges), expressed as record ids. Edges to a work point to its preprint record.",
+  "preprints:2210.13382": [
+   "proceedings:N19-1419"
+  ],
+  "preprints:2309.00941": [
+   "preprints:2210.13382",
+   "preprints:2209.10652"
+  ],
+  "proceedings:2023.blackboxnlp-1.2": [
+   "preprints:2210.13382",
+   "preprints:2209.10652"
+  ],
+  "preprints:2309.08600": [
+   "preprints:2211.00593",
+   "preprints:2209.10652"
+  ],
+  "preprints:2301.05062": [
+   "preprints:2211.00593",
+   "preprints:2209.10652"
+  ],
+  "preprints:2404.14082": [
+   "preprints:2211.00593",
+   "preprints:2209.10652",
+   "preprints:2210.13382",
+   "preprints:2309.08600",
+   "preprints:2309.00941",
+   "preprints:2301.05062",
+   "proceedings:N19-1419"
+  ]
+ }
+}

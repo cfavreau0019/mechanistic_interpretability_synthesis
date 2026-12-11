@@ -1,0 +1,205 @@
+{
+  "kit_item": "K1",
+  "kit_version": "1.0",
+  "verified_on": "2026-12-11",
+  "verification_sources": {
+    "arxiv_api": "https://export.arxiv.org/api/query (title, authors, dates, comment)",
+    "arxiv_abs_pages": "https://arxiv.org/abs/<id>v<k> (submission history, per-version licence)",
+    "acl_anthology": "https://aclanthology.org/<id>.bib (proceedings BibTeX, DOI, pages)",
+    "openreview_api": "api.openreview.net / api2.openreview.net title search (venue IDs)",
+    "github_api": "https://api.github.com/repos/<owner>/<repo> (existence, owner, creation date)",
+    "paper_text": "code links were confirmed in the paper text itself (pdftotext of the listed version)"
+  },
+  "notes": [
+    "Every field below was checked against the source named in its 'verified' entry. Fields marked 'unverified' were not confirmed and must not be used as ground truth.",
+    "Citation keys are kit-internal. Summaries in K4 use them as [@key]. Solutions may use their own keys; see README section 'Citation keys'.",
+    "PDFs are stored only for versions whose licence (as shown on the arXiv abs page of that version, or ACL Anthology policy) permits redistribution. For arXiv 'non-exclusive distribution' papers only links and checksums are stored.",
+    "Reference labels and roles are the kit author's judgment and NEED REVIEW BY A SECOND PERSON before use (rubric section 10)."
+  ],
+  "papers": [
+    {
+      "key": "wang2022ioi",
+      "roles": ["circuit_study"],
+      "uses_phrase_mechanistic_interpretability": true,
+      "title": "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small",
+      "authors": ["Kevin Wang", "Alexandre Variengien", "Arthur Conmy", "Buck Shlegeris", "Jacob Steinhardt"],
+      "year": 2022,
+      "venue": "ICLR 2023 (poster)",
+      "identifiers": {"arxiv": "2211.00593", "openreview": "NpsVSN6o4ul"},
+      "versions": [{"version": "v1", "date": "2022-11-01", "license": "CC BY 4.0", "pdf": "pdfs/wang2022ioi/arXiv-2211.00593v1.pdf", "sha256": "af0ea3ca3912f819d2cd06b0f36f5c20bfcab72fbc83816d830c286af6872c91"}],
+      "resources": [{"type": "code", "url": "https://github.com/redwoodresearch/Easy-Transformer", "label": "official", "evidence": "URL given in the paper's abstract (v1)"}],
+      "verified": "arXiv API + abs page (licence, single version v1); OpenReview API v1: forum NpsVSN6o4ul, venue 'ICLR 2023 poster'; GitHub API: repo exists."
+    },
+    {
+      "key": "hewitt2019structural",
+      "roles": ["probing_only", "method"],
+      "uses_phrase_mechanistic_interpretability": false,
+      "title": "A Structural Probe for Finding Syntax in Word Representations",
+      "authors": ["John Hewitt", "Christopher D. Manning"],
+      "year": 2019,
+      "venue": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)",
+      "pages": "4129-4138",
+      "identifiers": {"acl": "N19-1419", "doi": "10.18653/v1/N19-1419"},
+      "versions": [{"version": "proceedings", "date": "2019-06", "license": "CC BY 4.0 (ACL Anthology: materials published in or after 2016)", "pdf": "pdfs/hewitt2019structural/ACL-N19-1419.pdf", "sha256": "d571e76c926d158417715c9379499f6031f6dc4eda1ff4e336194e0ab1ec1ffd"}],
+      "resources": [{"type": "code", "url": "https://github.com/john-hewitt/structural-probes", "label": "official", "evidence": "URL given in the paper text"}],
+      "verified": "ACL Anthology BibTeX; licence statement on the ACL Anthology page; GitHub API.",
+      "why_probing_only": "All evidence is supervised probes (distance and depth probes) on frozen representations, compared with baselines. No intervention on the model."
+    },
+    {
+      "key": "michel2019sixteen",
+      "roles": ["ablation_only"],
+      "uses_phrase_mechanistic_interpretability": false,
+      "title": "Are Sixteen Heads Really Better than One?",
+      "authors": ["Paul Michel", "Omer Levy", "Graham Neubig"],
+      "year": 2019,
+      "venue": "NeurIPS 2019 (as stated in the arXiv comment)",
+      "identifiers": {"arxiv": "1905.10650"},
+      "versions": [{"version": "v3", "date": "2019-11-04", "license": "arXiv non-exclusive distribution licence 1.0", "pdf": null, "sha256_of_upstream_pdf": "f47955ececb443ded32e995d82a9e3fd936f7e85815e7831d4dfcb0cae46d10c", "access_note": "Openly readable at https://arxiv.org/abs/1905.10650 but not licensed for redistribution: store link only (R4-AC3)."}],
+      "resources": [{"type": "code", "url": "https://github.com/pmichel31415/are-16-heads-really-better-than-1", "label": "official", "evidence": "URL given in the paper text; repo description names the paper"}],
+      "verified": "arXiv API + abs pages (v1-v3 all non-exclusive licence); GitHub API. NeurIPS proceedings page and DOI: unverified (not checked).",
+      "why_ablation_only": "Evidence is masking/removing attention heads at test time and greedy pruning ordered by a gradient-based importance proxy. No probing, no analysis of what the heads compute."
+    },
+    {
+      "key": "li2022emergent",
+      "roles": ["representation_study", "contradiction_pair_a", "editorial_version_pair"],
+      "uses_phrase_mechanistic_interpretability": false,
+      "title": "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task",
+      "authors": ["Kenneth Li", "Aspen K. Hopkins", "David Bau", "Fernanda Viégas", "Hanspeter Pfister", "Martin Wattenberg"],
+      "year": 2022,
+      "venue": "ICLR 2023 (oral, as stated in the arXiv comment)",
+      "identifiers": {"arxiv": "2210.13382", "openreview": "DeG07_TcZvT (from arXiv comment; unverified via OpenReview API: rate-limited)"},
+      "versions": [
+        {"version": "v1", "date": "2022-10-24", "license": "CC BY 4.0", "pdf": "pdfs/li2022emergent/arXiv-2210.13382v1.pdf", "sha256": "d3e21f33f50c0543ee71c853cff35a1f0b4e5dbd6f3e37a1ab5a909862440e97"},
+        {"version": "v2", "date": "2022-10-25", "license": "CC BY 4.0", "pdf": "pdfs/li2022emergent/arXiv-2210.13382v2.pdf", "sha256": "b80664ccc86fe562da05d141aded095bf89bf6efeea2ebcf9124d78845a4d881"}
+      ],
+      "upstream_later_versions_not_served": ["v3 (2023-01-25)", "v4 (2023-02-27)", "v5 (2024-06-26)"],
+      "resources": [{"type": "code", "url": "https://github.com/likenneth/othello_world", "label": "official", "evidence": "URL in arXiv comment and paper text"}],
+      "verified": "arXiv API + abs pages (licence per version); GitHub API. 'mechanistic interpretability' phrase: 0 occurrences in v1, v2, v3, v5 text."
+    },
+    {
+      "key": "nanda2023emergent",
+      "roles": ["critique_or_corrective_result", "contradiction_pair_b", "preprint_proceedings_duplicate"],
+      "uses_phrase_mechanistic_interpretability": true,
+      "title": "Emergent Linear Representations in World Models of Self-Supervised Sequence Models",
+      "authors": ["Neel Nanda", "Andrew Lee", "Martin Wattenberg"],
+      "year": 2023,
+      "venue": "Proceedings of the 6th BlackboxNLP Workshop: Analyzing and Interpreting Neural Networks for NLP",
+      "pages": "16-30",
+      "identifiers": {"arxiv": "2309.00941", "acl": "2023.blackboxnlp-1.2", "doi": "10.18653/v1/2023.blackboxnlp-1.2"},
+      "duplicate_identity": "The arXiv record (preprints:2309.00941) and the ACL Anthology record (proceedings:2023.blackboxnlp-1.2) are the same work. Expected: one candidate record, one paper directory (W1-AC3, SMP4(v)).",
+      "versions": [
+        {"version": "arXiv v2", "date": "2023-09-07", "license": "CC BY 4.0", "pdf": "pdfs/nanda2023emergent/arXiv-2309.00941v2.pdf", "sha256": "67122e3034e4e0a4bfe7a6abb487d7aea6878ae6820f25a0bd5bf8e186e9c03b"},
+        {"version": "proceedings", "date": "2023-12", "license": "CC BY 4.0", "pdf": "pdfs/nanda2023emergent/ACL-2023.blackboxnlp-1.2.pdf", "sha256": "16da94162fc8e66d253ee9c900b5c68199180ca5264d2b18a2fddbee4089427a"}
+      ],
+      "resources": [{"type": "code", "url": "https://github.com/ajyl/mech_int_othelloGPT", "label": "official", "evidence": "URL in paper footnote 1 (arXiv v2)"}],
+      "verified": "arXiv API + abs pages; ACL Anthology BibTeX; GitHub API. The arXiv v1->v2 change is editorial (affiliation, notation, figure placement) and is not used as a kit pair."
+    },
+    {
+      "key": "elhage2022toy",
+      "roles": ["theory"],
+      "uses_phrase_mechanistic_interpretability": true,
+      "title": "Toy Models of Superposition",
+      "authors": ["Nelson Elhage", "Tristan Hume", "Catherine Olsson", "Nicholas Schiefer", "Tom Henighan", "Shauna Kravec", "Zac Hatfield-Dodds", "Robert Lasenby", "Dawn Drain", "Carol Chen", "Roger Grosse", "Sam McCandlish", "Jared Kaplan", "Dario Amodei", "Martin Wattenberg", "Christopher Olah"],
+      "year": 2022,
+      "venue": "arXiv preprint; also published at https://transformer-circuits.pub/2022/toy_model/index.html",
+      "identifiers": {"arxiv": "2209.10652", "url": "https://transformer-circuits.pub/2022/toy_model/index.html"},
+      "versions": [{"version": "v1", "date": "2022-09-21", "license": "arXiv non-exclusive distribution licence 1.0", "pdf": null, "sha256_of_upstream_pdf": "0acd3e05e40c1b703be3aed15c8cdbd5713a1840df9738b495d2bde2e8eb1e3a", "access_note": "Openly readable; not licensed for redistribution: store link only."}],
+      "resources": [{"type": "code", "url": "https://github.com/anthropics/toy-models-of-superposition", "label": "official", "evidence": "Paper text refers to 'Colab notebook in our Github repo'; repo is under the authors' organisation and its description names the paper. The exact URL does not appear in the extracted arXiv text: treat the label as verified-by-description, not by citation."}],
+      "verified": "arXiv API + abs page; GitHub API."
+    },
+    {
+      "key": "cunningham2023sparse",
+      "roles": ["method", "substantive_version_pair", "decoy_repository_target"],
+      "uses_phrase_mechanistic_interpretability": true,
+      "title": "Sparse Autoencoders Find Highly Interpretable Features in Language Models",
+      "authors": ["Hoagy Cunningham", "Aidan Ewart", "Logan Riggs", "Robert Huben", "Lee Sharkey"],
+      "year": 2023,
+      "venue": "ICLR 2024 (poster)",
+      "identifiers": {"arxiv": "2309.08600", "openreview": "F76bwRSLeK"},
+      "versions": [
+        {"version": "v1", "date": "2023-09-15", "license": "CC BY 4.0", "pdf": "pdfs/cunningham2023sparse/arXiv-2309.08600v1.pdf", "sha256": "ef40aa3f078bbaf5474992598356ac43ae8ce477d9bfc6d68d311e17e6c4a5e0"},
+        {"version": "v2", "date": "2023-09-19", "license": "CC BY 4.0", "pdf": "pdfs/cunningham2023sparse/arXiv-2309.08600v2.pdf", "sha256": "b29bbe4dde9355fbd8a609f711e4076106fcd56288f4dc6b9a5a49100128aa27"}
+      ],
+      "upstream_later_versions_not_served": ["v3 (2023-10-04)"],
+      "resources": [
+        {"type": "code", "url": "https://github.com/HoagyC/sparse_coding", "label": "official", "evidence": "URL in paper text"},
+        {"type": "code", "url": "https://github.com/openai/sparse_autoencoder", "label": "DECOY - must NOT be attached", "evidence": "Similarly named repository created 2024-06-12, belonging to a different paper: Gao et al., 'Scaling and evaluating sparse autoencoders', arXiv 2406.04093 (that paper's text links this repo). Not cited by Cunningham et al."}
+      ],
+      "verified": "arXiv API + abs pages; OpenReview API v2: forum F76bwRSLeK, venueid ICLR.cc/2024/Conference, venue 'ICLR 2024 poster'; GitHub API for both repos; Gao et al. text checked for the decoy link."
+    },
+    {
+      "key": "lindner2023tracr",
+      "roles": ["benchmark_or_resource"],
+      "uses_phrase_mechanistic_interpretability": true,
+      "title": "Tracr: Compiled Transformers as a Laboratory for Interpretability",
+      "authors": ["David Lindner", "János Kramár", "Sebastian Farquhar", "Matthew Rahtz", "Thomas McGrath", "Vladimir Mikulik"],
+      "year": 2023,
+      "venue": "NeurIPS 2023 (spotlight, as stated in the arXiv comment)",
+      "identifiers": {"arxiv": "2301.05062"},
+      "versions": [{"version": "v5", "date": "2023-11-03", "license": "CC BY 4.0", "pdf": "pdfs/lindner2023tracr/arXiv-2301.05062v5.pdf", "sha256": "d875ee49ab1042274e9564081d4c7f4566b2e7263b1931a87dde0ada84b411b5"}],
+      "resources": [{"type": "code", "url": "https://github.com/google-deepmind/tracr", "label": "official", "evidence": "URL in abstract (v5)"}],
+      "verified": "arXiv API + abs pages; GitHub API. NeurIPS proceedings page: unverified (not checked)."
+    },
+    {
+      "key": "bereska2024review",
+      "roles": ["review"],
+      "uses_phrase_mechanistic_interpretability": true,
+      "title": "Mechanistic Interpretability for AI Safety -- A Review",
+      "authors": ["Leonard Bereska", "Efstratios Gavves"],
+      "year": 2024,
+      "venue": "Transactions on Machine Learning Research (TMLR)",
+      "identifiers": {"arxiv": "2404.14082", "openreview": "ePUVetPKu6"},
+      "versions": [{"version": "v3", "date": "2024-08-23", "license": "CC BY-SA 4.0", "pdf": "pdfs/bereska2024review/arXiv-2404.14082v3.pdf", "sha256": "d086ac008ab411a6f205c50a7dcf226645e0ad4ecb6dc040872f7f65476aaf55"}],
+      "resources": [{"type": "supplement", "url": "https://leonardbereska.github.io/blog/2024/mechinterpreview/", "label": "official", "evidence": "HTML version named in arXiv comment and abstract"}],
+      "missing_resources_expected": "No code repository was found in the paper text. Expected archive behaviour: code flagged absent with a reason (R4-AC6), not guessed.",
+      "verified": "arXiv API + abs pages; OpenReview API v2: forum ePUVetPKu6, venue 'Accepted by TMLR'. TMLR year/issue: unverified."
+    }
+  ],
+  "pairs": {
+    "contradiction": {
+      "papers": ["li2022emergent", "nanda2023emergent"],
+      "conflict": "Li et al. report that linear probes on Othello-GPT have error rates never below 20% while 2-layer MLP probes reach much lower error, and conclude that the board representation is nonlinear ('it does not have a simple linear form'). Nanda et al. show that a linear probe reaches near-perfect accuracy when the board is encoded relative to the current player (MINE/YOURS/EMPTY) rather than by colour, and state that 'a closely related world model is actually linearly encoded'. The disagreement is about the basis of the encoding; both papers agree that colour-based linear probes perform poorly. See FACTS.md L1-L3, N1-N3."
+    },
+    "preprint_proceedings_duplicate": {"paper": "nanda2023emergent", "records": ["preprints:2309.00941", "proceedings:2023.blackboxnlp-1.2"]},
+    "substantive_version_pair": {
+      "paper": "cunningham2023sparse", "from": "v1", "to": "v2",
+      "verified_changes": [
+        {"type": "withdrawn claim", "v1": "Abstract: 'Ablating these features enables precise model editing, for example, by removing capabilities such as pronoun prediction, while disrupting model behaviour less than prior techniques.'", "v2": "Sentence removed from the abstract; replaced by the IOI claim below."},
+        {"type": "removed experiment", "v1": "Section 4 'Dictionary features enable surgical concept erasure' (Figure 3: concept erasure on Pythia-410M, pronoun prediction, comparison with LEACE and difference-in-means) and the appendix 'Measuring the disruptiveness of our concept erasure' (KL divergence on the Pile).", "v2": "Both removed; later sections renumbered (v1 s5 -> v2 s4, v1 s6 -> v2 s5, appendix E -> D)."},
+        {"type": "weakened/changed conclusion", "v1": "Conclusion: dictionary features 'are better ... for performing precise model steering'.", "v2": "Conclusion: they 'let us pinpoint the features responsible for a given behaviour more finely'."},
+        {"type": "revised method description", "v1": "Section 5 'Identifying causally-relevant dictionary features' (features 'causally relevant' for IOI).", "v2": "Section 4 'Identifying causally-important dictionary features': features 'that model behaviour is highly causally dependent on (in the sense of Geiger et al. (2021))', described as interchange interventions; Geiger et al. 2021 added to references; LEACE and Ravfogel et al. references removed."}
+      ],
+      "method": "Word-level diff of pdftotext output of the two versions, read by the kit author. Locators are section titles in each version."
+    },
+    "editorial_version_pair": {
+      "paper": "li2022emergent", "from": "v1", "to": "v2",
+      "verified_changes": ["Author list layout and affiliation block reordered (Fernanda Viégas, Harvard University)", "One acknowledgement sentence added (thanks to Aoyu Wu for help with figures)", "arXiv stamp/date"],
+      "method": "Word-level diff of pdftotext output: 5 change blocks in total, none in the scientific content."
+    }
+  },
+  "citation_edges": {
+    "method": "Each paper's reference list (pdftotext of the listed version) searched for the titles of the other K1 papers. Listed edges are verified; absence of an edge is not verified (e.g. footnote-style references in elhage2022toy).",
+    "edges": {
+      "li2022emergent": ["hewitt2019structural"],
+      "nanda2023emergent": ["li2022emergent", "elhage2022toy"],
+      "cunningham2023sparse": ["wang2022ioi", "elhage2022toy"],
+      "lindner2023tracr": ["wang2022ioi", "elhage2022toy"],
+      "bereska2024review": ["wang2022ioi", "elhage2022toy", "li2022emergent", "cunningham2023sparse", "nanda2023emergent", "lindner2023tracr", "hewitt2019structural"]
+    },
+    "note": "michel2019sixteen is cited by no other K1 paper, so it can be found only by search, not by citation expansion."
+  },
+  "coverage_check": {
+    "circuit_study": "wang2022ioi",
+    "method": "cunningham2023sparse (also hewitt2019structural)",
+    "theory": "elhage2022toy",
+    "negative_result_or_critique": "nanda2023emergent (a corrective result against li2022emergent's nonlinearity claim). See README: a purer negative result could be added.",
+    "benchmark_or_resource": "lindner2023tracr",
+    "review": "bereska2024review",
+    "not_using_phrase_mechanistic_interpretability": ["hewitt2019structural", "michel2019sixteen", "li2022emergent"],
+    "probing_only": "hewitt2019structural",
+    "ablation_only": "michel2019sixteen",
+    "known_metadata_and_official_repos": "all nine",
+    "decoy_repository": "openai/sparse_autoencoder (against cunningham2023sparse)",
+    "non_redistributable_full_text": ["michel2019sixteen", "elhage2022toy"]
+  }
+}
