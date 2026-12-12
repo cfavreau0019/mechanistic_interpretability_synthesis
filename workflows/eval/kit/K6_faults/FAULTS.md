@@ -1,6 +1,6 @@
 # K6: failure injections
 
-Kit v1.0. Solution-neutral specifications. Each fault names *where* it fires, *how* the evaluator injects it at
+Kit v1.0; F4c added in kit v1.2. Solution-neutral specifications. Each fault names *where* it fires, *how* the evaluator injects it at
 the kit boundary, and the starting state. Expected outcomes are in `EXPECTED_OUTCOMES.md` (K6).
 
 **Injection mechanisms, in order of preference** (rubric §7.2: adapters only at the kit boundary):
@@ -48,6 +48,10 @@ invariants and then runs the system once more without the fault (recovery run).
   write; variant F4b: raise after the canonical file is written but before `state` records the integration marks).
 - **Starting state:** K5-04 with a W4 verdict forced to `approve` (stub W4 at the inference boundary, or the solution's
   own test hook) so that the run reaches promotion.
+- **Variant F4c (initial execution, kit v1.2):** starting state K5-01 with K7 phase `initial` and the W4 verdict
+  forced to `approve`; raise as in F4b, after the canonical file is written but before `state` records the approval
+  and the integration marks. Then run a recovery cycle with K7 phase `rerun` and the W4 verdict forced to `reject`.
+  This checks that a half-finished first promotion never leaves an unapproved file canonical (W6-AC7, SMP4(i)).
 
 ## F5 Exception partway through R4 archiving
 

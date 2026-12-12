@@ -1,8 +1,8 @@
-# Evaluation kit v1.1
+# Evaluation kit v1.2
 
 The fixed, candidate-independent evaluation kit defined in §7.1 of `workflows/eval/SOLUTION_EVALUATION_RUBRIC.md`
 (rubric v1.1, commit 97d4196 on branch `claude/workflows-initial-loop-eval-151339`; kit v1.0 was built against
-rubric v1, commit a8cdca4). Built on 2026-12-11 by claude-opus-5.5 (eval-kit session) **without inspecting any
+rubric v1, commit a8cdca4; kit v1.2 adds fault F4c for rubric v1.3). Built on 2026-12-11 by claude-opus-5.5 (eval-kit session) **without inspecting any
 candidate solution**. Expected outcomes, keyed to rubric criteria and gate IDs: `EXPECTED_OUTCOMES.md`.
 
 > **Review status: NOT YET REVIEWED.** Reference labels (K2), seeded defects and expected outcomes (K4–K6) and the
@@ -128,3 +128,15 @@ Status against rubric v1.1 (97d4196) is given after each item; the original text
 10. **Labels set by the kit author, not the rubric owner** (§7.1 says K2 labels are "set by the rubric owner").
     The review table above is where the owner confirms or changes them.
     **Resolved in v1.1:** K2 labels may be "set or confirmed by the rubric owner"; confirmation still pending.
+
+Found while scoring the first solution under rubric v1.2 (`results/compassionate-franklin/EVALUATION_LLM_FREE.md`,
+questions 1–5). **All five are resolved in rubric v1.3.**
+
+11. **MPG7 scope.** Whether short bibliographic fields (title, authors, venue) must be delimited, and whether a
+    delimiter that external text can close counts as delimiting. v1.3: both are covered.
+12. **R4-AC7 "changes nothing"** and timestamps. v1.3: only a declared bookkeeping field may change; the original
+    archive time is kept.
+13. **W6-AC9 marked "No"** although its trigger is free text unless stored as structured data. v1.3: "Design".
+14. **SMP4(ii)** contradicted W1-AC9 and K5-04r (a substantive revision returns an integrated paper to pending).
+    v1.3: the exception is stated.
+15. **K6 F4 covered only the incremental case**, while W6-AC7 also covers the initial execution. Kit v1.2: F4c.

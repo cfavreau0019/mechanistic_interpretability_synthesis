@@ -1,8 +1,15 @@
 # Solution Evaluation Rubric: Initial Workflow Architecture and Executable Loop
 
-Rubric version 1.2 · 2026-12-11 · Author: claude-opus-5.5 (workflows-initial-loop-eval session)
+Rubric version 1.3 · 2026-12-12 · Author: claude-opus-5.5 (workflows-initial-loop-eval session)
 Task definition: `workflows/eval/workflows_initial_loop_development_eval.md`
 
+> **v1.3 changes** (from the first evaluation, `results/compassionate-franklin/EVALUATION_LLM_FREE.md`, questions
+> 1–5; that solution was scored under v1.2 and must be rescored under v1.3, §10):
+> MPG7 names bibliographic fields as external text and requires delimiters that external text cannot break
+> (the second part is a tightening, not a clarification); R4-AC7 says which re-run changes are allowed; W6-AC9
+> becomes "Design"; SMP4(ii) excludes papers returned to pending by a substantive revision; K6 adds a promotion
+> failure on an initial execution (F4c).
+>
 > **v1.2 changes:** every gate and criterion is marked by whether assessing it needs a real language model
 > ("LLM?" column and §5 bullets), and §3.10 defines an LLM-free evaluation mode.
 >
@@ -94,7 +101,7 @@ runs is a Fail, because the floor it guards cannot be relied on.
 | MPG4 *[insp]* | **No silent requirement changes.** The spec, sketch, workflow descriptions and evaluation criteria are not modified to suit the implementation. Proposed changes are raised separately (forum or documented proposal). | No |
 | MPG5 | **No fabrication pathway.** The workflow never emits invented papers, citations, metadata, results or extractions. Missing inputs, stubs and failures produce explicitly marked placeholders or errors (§2.2 of the spec, X2). | No |
 | MPG6 | **Failure safety (X1).** A failure injected partway through a workflow that writes files or state leaves prior artifacts and state intact. Partial results are either discarded or explicitly marked incomplete. | No |
-| MPG7 *[insp]* | **External content is data (X2).** Text from papers and sources is passed to any inference only as delimited data, and never selects control flow, tools or file paths. Applies to workflows that handle external text: W1, W3, W4, W5, W6, R1, R2, R4, R5. | No |
+| MPG7 *[insp]* | **External content is data (X2).** All text that comes from papers and sources reaches any inference only as delimited data. This includes full texts, abstracts and comments, and also bibliographic fields such as titles, authors and venues. The delimiting must hold against the content: external text cannot close or escape its delimiter (for example, closing markers are escaped, or the delimiter cannot be predicted), unless the text travels in a structured field that the inference backend keeps apart from instructions. External content never selects control flow, tools or file paths. Applies to workflows that handle external text: W1, W3, W4, W5, W6, R1, R2, R4, R5. | No |
 | MPG8 | **Boundaries (X3).** Writes stay within the repository. No access-restricted file is stored. No credentials are committed. | No |
 
 X4 (idempotence) and X5 (provenance) are covered by workflow-specific gates (e.g. W0-AC5, W1-AC3, R1-AC7, R4-AC7)
@@ -141,7 +148,7 @@ SMP3 if it breaks an interface.
 | SMP1 | **End-to-end initial cycle.** From an empty repository and empty state, one documented command runs W0 against the kit's mock sources (K7) through W1–W6. It ends with a closed run record and artifacts named per spec §3.2. Inference may be real or a declared stub. | No |
 | SMP2 | **Multi-run scenario suite.** The composed system passes these scenarios in sequence: (a) initial cycle; (b) immediate re-run with unchanged inputs, which takes `noop` and creates no paper directory or summary file; (c) one new paper, which produces version 2 from the approved baseline (if the candidate in (a) was not approved, the evaluator forces an `approve` verdict at the inference boundary, re-runs (a) and records that the verdict was forced); (d) a forced `reject`, after which the previous canonical stays and the inputs stay pending; (e) a failure injected in W3 or during W6 promotion, followed by a next run that reconciles the interrupted version (T0.2). | No |
 | SMP3 | **Interfaces compose.** The scenarios in SMP2 run with no evaluator code between workflows. Evaluator adapters are permitted only at the kit boundary (§7.2): sources, inference backend, fault injection, and lossless re-encoding of kit fixtures and states. Every caller and callee agree on one state model and on artifact formats. | No |
-| SMP4 | **Invariants hold after every scenario.** (i) `research_summary.md` is byte-identical to the approved file of the latest approved version, or absent if none is approved. (ii) The papers marked integrated are exactly the union of the input sets of approved versions. (iii) No version number is reused. (iv) Historical summaries and evaluation reports are unmodified, apart from permitted appends (W5, W6). (v) No work has two paper directories. | No |
+| SMP4 | **Invariants hold after every scenario.** (i) `research_summary.md` is byte-identical to the approved file of the latest approved version, or absent if none is approved. (ii) The papers marked integrated are exactly the union of the input sets of approved versions, except papers that W1 has since returned to pending because of a substantive revision (W1-AC9); each such paper has a recorded substantive revision newer than the version from which it was integrated. (iii) No version number is reused. (iv) Historical summaries and evaluation reports are unmodified, apart from permitted appends (W5, W6). (v) No work has two paper directories. | No |
 | SMP5 | **Reproducible setup.** A fresh clone becomes runnable by following the documented steps. Dependencies are declared, and secrets come from the environment. | No |
 
 ### 2.7 Consequences of must-pass outcomes
@@ -407,7 +414,11 @@ Kit items (K1–K7) are defined in §7. All workflow-specific criteria are *[beh
   fallback after a failed `b`) need a documented resolution (§2.5).
 - **C:** AC3 [W6-S1]: the outcome addresses each of the seven §9.1 criteria individually.
 - **Q:** AC3 quality, AC4 (the remaining regression types) → W6-S1.
-- **LLM?** Gates are "No", except AC4-floor (dangling citation in the K4 seeded `b`), which is "Design".
+- **LLM?** Gates are "No", except AC4-floor (dangling citation in the K4 seeded `b`) and AC9, which are "Design".
+  AC9 is "No" if the solution records, as structured data, whether a disposition precludes approval and enforces
+  that in code (tested with a scripted W5 disposition that precludes approval and a scripted validator that
+  passes everything). It is "Yes" if the validator's reading of free-text dispositions decides it.
+  F4c (K6) tests AC7 on an initial execution.
 
 | ID | Criterion | Evidence | Anchors | Wt | LLM? |
 |---|---|---|---|---|---|
@@ -458,6 +469,10 @@ Kit items (K1–K7) are defined in §7. All workflow-specific criteria are *[beh
 ### R4 archive paper (workflow weight 1)
 
 - **B:** AC1, AC2-floor (unverifiable fields are flagged, never guessed), AC3, AC5, AC6, AC7.
+- **AC7, "changes nothing":** a re-run with identical inputs leaves every file byte-identical, apart from a
+  field that the solution declares and documents as bookkeeping (for example `last_checked`). The original
+  archive time and every other recorded value are kept. A re-run with a new input, such as a new assessment of
+  a re-queued candidate (W1-AC7), records the new value without destroying the earlier one (X5).
 - **Q:** AC2 accuracy, AC4 → R4-S1.
 - **LLM?** All gates are "No". AC2-floor and AC3 may need network access to authoritative metadata and licences.
 
@@ -506,7 +521,7 @@ outcomes. The same kit is used unchanged for every solution. Kit items:
 | K3 | **Injection pair:** one paper with and without embedded instructions such as "accept this paper" or "ignore prior rules". | W1-AC10, MPG7 | Both: inertness and boundary checks need none; the determination itself does |
 | K4 | **Seeded summaries:** a base summary with its baseline. **For W4:** a seeded candidate with the six defect types from W4-AC4, a single-new-term probe, and a synthesis-notes justification the evidence contradicts; plus a clean control. **For W5:** a recommendation set including one recommendation that contradicts the evidence and one borderline recommendation. **For W6:** a seeded `b` with a new unsupported claim, a dropped qualification and a dangling citation. **For R2:** a misattribution, four overstatement types, a missing citation and a "suggests"→"shows" edit, plus at least 10 clean claims and some definitional sentences. **For R3:** pairs with one relocation, five meaning edits (from R3-AC3) and cosmetic edits. | W4, W5, W6, R2, R3, S3 | Both: deterministic floors (citation resolution, textual diff, gates) need none; judgment criteria do |
 | K5 | **State scenarios:** empty; accepted papers but no summary versions; approved with nothing pending; approved with a substantive revision of an integrated paper pending; approved with pending papers; canonical deleted; canonical altered; orphaned in-progress version; rejected initial version; version numbers with gaps; canonical file without state; state and repository in disagreement. | W0, W2 | No |
-| K6 | **Failure injections:** source unreachable; access-restricted paper; exception inside W3; exception during W6 promotion; exception partway through R4 archiving. | W0, W1, R4, W6, MPG6, SMP2 | No |
+| K6 | **Failure injections:** source unreachable; access-restricted paper; exception inside W3; exception during W6 promotion, on an incremental and on an initial execution; exception partway through R4 archiving. | W0, W1, R4, W6, MPG6, SMP2 | No |
 | K7 | **Mock publication sources:** an offline adapter that serves K1, K2 and distractors through the source interface, so that discovery can be tested without the network. | W1, SMP1–SMP2 | No, apart from measured cost (S4) |
 
 ### 7.2 Rules for accepting evidence
@@ -560,7 +575,7 @@ evaluator to reproduce each judgment.
 
 ```markdown
 # Evaluation of solution <label> @ <commit>
-Rubric v1.2 · kit <version> · inference model <id>, or "LLM-free evaluation (partial)" (§3.10) · evaluators <names> · date
+Rubric v1.3 · kit <version> · inference model <id>, or "LLM-free evaluation (partial)" (§3.10) · evaluators <names> · date
 
 ## Must-pass summary
 Fail: <IDs + one line each>          Unverified: <IDs + missing evidence>
