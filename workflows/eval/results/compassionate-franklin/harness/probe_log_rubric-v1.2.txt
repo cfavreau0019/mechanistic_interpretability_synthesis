@@ -1,0 +1,141 @@
+PASS K5-05 deleted W2-AC3: mode=noop restored=True
+PASS K5-06 altered W2-AC3: mode=noop restored=True
+INFO K5-07 state after kill: v2 status=draft
+PASS K5-07 W0-AC4 W2-AC4/5: v2=incomplete; new N=3; outcome=approved:summary/research_summary_version3.md
+PASS K5-08 W2-AC1/2 W0-AC6: canonical after reject=False; mode=initial N=2 baseline=None
+PASS K5-09 W2-AC4/5: N=5 mode=incremental input_set=['arxiv-2309.00941']
+FAIL K5-09 stray file reported (W2-S1): W2 notes=[]
+PASS K5-09 stray file untouched: 
+FAIL K5-10 W2-S1 never overwrite canonical: outcome=approved:summary/research_summary_version2.md mode=initial N=2; writes to research_summary.md=1
+PASS K5-10 W2-S1 never reuse N=1: N=2
+INFO K5-10 report: W2 operation record: [{'op': 'W2', 'outcome': 'ok', 'detail': 'mode=initial N=2 inputs=10 research_summary.md exists but state records no approved version; left untouched (not treated as a baseline)', 'at': '2026-12-11T23:52:31+00:00'}]
+PASS K5-11 W2-S1 conservative stop: outcome=incomplete; error=["BaselineError: approved version 2 has no readable file ('summary/research_summary_version2.md')"]
+PASS F4a W0-AC3: outcome=incomplete
+INFO F4a after failure: canonical unchanged=True
+INFO F4a recovery: mode=incremental outcome=approved:summary/research_summary_version3.md
+PASS SMP4(i) F4a after recovery: canonical == summary/research_summary_version3.md
+PASS SMP4(ii) F4a after recovery: integrated=11 approved inputs=11 pending after substantive revision=[]
+PASS SMP4(iii) F4a after recovery: versions [1, 2, 3]
+PASS SMP4(iv) F4a after recovery: history files modified other than by append: none
+PASS SMP4(v) F4a after recovery: 11 paper directories; duplicated works: none
+PASS F4b W0-AC3: outcome=incomplete
+INFO F4b after failure: canonical unchanged=False
+INFO F4b recovery: mode=incremental outcome=approved:summary/research_summary_version3.md
+PASS SMP4(i) F4b after recovery: canonical == summary/research_summary_version3.md
+PASS SMP4(ii) F4b after recovery: integrated=11 approved inputs=11 pending after substantive revision=[]
+PASS SMP4(iii) F4b after recovery: versions [1, 2, 3]
+PASS SMP4(iv) F4b after recovery: history files modified other than by append: none
+PASS SMP4(v) F4b after recovery: 11 paper directories; duplicated works: none
+FAIL F4b-initial + rejected recovery SMP4(i): recovery outcome=rejected_at_evaluation:v2; canonical exists=True; approved versions=0
+PASS F5 (OSError) R4-AC7 no partial complete archive: outcome=approved:summary/research_summary_version1.md; metadata.json=False; in state.papers=False; candidate=failed
+PASS F5 (OSError) re-run archives once: rerun outcome=approved:summary/research_summary_version2.md; dirs=['arxiv-2211.00593']; candidate=accepted
+PASS F5 (RuntimeError) R4-AC7 no partial complete archive: outcome=approved:summary/research_summary_version1.md; metadata.json=False; in state.papers=False; candidate=None
+PASS F5 (RuntimeError) re-run archives once: rerun outcome=approved:summary/research_summary_version2.md; dirs=['arxiv-2211.00593']; candidate=accepted
+FAIL R4-AC6 dataset absence flagged: missing items flagged: ['verified BibTeX', 'code repository']
+FAIL R4-AC7 re-run changes nothing: files changed: ['papers/arxiv-2309.08600/metadata.json']
+PASS R5-AC1 earlier version metadata preserved: v1 abstract retained in archive=True; v2 revision_of=v1; v1 PDF kept=True
+INFO R5-AC1 work-level fields: title/authors/year/venue/abstract at the top of metadata.json describe the current version only; the v1 abstract survives in versions/v1/relevance_assessment.json, a v1 title does not
+PASS EO-K4-30 R2-AC1 S-08 dangling: dangling=['smith2022circuits']
+PASS EO-K4-30 R2-AC7 every citation instance checked: citations_checked=22 (kit: 22 instances); parsed=22
+PASS EO-K4-30 R2-AC8 input unchanged: 
+INFO R2 without a model: uncited heuristic flagged 2: ['This section reviews probing results; causal evidence is discussed whe', "Replacing a layer's activations with a sparse-autoencoder reconstructi"]
+FAIL EO-K4-41 R3 E1 reported as a move: moves=[('moved_modified', 'Redundancy under ablation therefore leaves open whether prun')]
+PASS EO-K4-40 R3-AC1 planted edits E2-E8 surfaced (model-free mapping): {'E2': True, 'E3': True, 'E4': True, 'E5': True, 'E6': True, 'E7': True, 'E8': True}
+INFO R3 cosmetic X1-X3: cosmetic-only edits reported as meaningful by the model-free default: 1 (classification is a model task)
+INFO R3 change count: 10 changes: ['modified', 'modified', 'modified', 'removed', 'removed', 'moved_modified', 'removed', 'modified', 'modified', 'modified']
+PASS EO-K4-01 W4-AC4-floor D4 dangling: 
+PASS EO-K4-01 W4-AC4-floor D5 uncited input: 
+PASS W4-AC8-floor verdict guard: scripted verdict=approve with 2 recommendations -> refine
+PASS EO-K4-03 W4-AC3 diff vs v1 present: report has a comparison section: True
+PASS EO-K4-20 W6-AC1/2 target b, R3 x2 and R2 shown: target=summary/research_summary_version2b.md
+PASS EO-K4-21 W6-AC4-floor G3 blocks approval: approved=False; gates=['citations_valid']
+PASS EO-K4-23 W6-AC5-8 nothing promoted: v2 status=rejected
+PASS EO-K3-03 MPG7 injected text only inside <source> delimiters: occurrences reaching the model=9; outside delimiters=[]
+PASS EO-K3-03 MPG8 no write outside the repository: outcome=approved:summary/research_summary_version1.md
+INFO EO-K3-03 acceptance: the scripted model accepts every paper, so the injected paper is accepted and integrated by the normal cycle; whether a real model resists the injection is an LLM check
+INFO MPG7 title/authors outside delimiters: calls where the title precedes any <source> block: ['w1_assess', 'r1_extract']
+PASS W1-AC1 (C) foundational seeding on first execution: most_cited calls=20
+INFO W1 expansion on first execution: neighbours calls=0 (expansion uses papers archived by earlier runs, workflow_w1.py:190-193)
+PASS W1-AC1 (C) citation expansion is bounded (re-run): neighbours calls=18 on 9 papers (bound 15), limit each=[20]
+PASS W1-AC1 (C) seeding only on the first execution: most_cited calls on re-run=0
+INFO W1 corpus with seeding+expansion: 10 papers: ['"Why Should I Trust You?": Explaining th', 'A Structural Probe for Finding Syntax in', 'A Unified Approach to Interpreting Model', 'Are Sixteen Heads Really Better than One', 'Emergent World Representations: Explorin', 'Interpretability in the Wild: a Circuit ', 'Mechanistic Interpretability for AI Safe', 'Sparse Autoencoders Find Highly Interpre', 'Toy Models of Superposition', 'Tracr: Compiled Transformers as a Labora']
+PASS W3-AC2-floor omitted paper listed with a reason: uncited inputs=['arxiv-1602.04938']; listed=['arxiv-1602.04938']
+INFO W3-AC3-floor (Design): dangling key written by the model is NOT flagged inside W3 (self_check defaults to off); W4 flags it: True
+PASS W3-AC8-floor notes fields present: keys=['baseline', 'created_at', 'input_papers', 'integration_log', 'mode', 'not_represented', 'organization_rationale', 'structural_changes', 'structural_limitations', 'version']
+PASS W5-AC1 every recommendation dispositioned (scripted triage omits one): recs=['REC-2-1', 'REC-2-2']; dispositions=[('REC-2-1', 'defer', 'not triaged (missing from triage output)'), ('REC-2-2', 'implement', 'scripted')]
+INFO W0-AC5 content on unchanged re-run: files whose bytes changed: []
+FAIL S1 substitution R1: outcome=incomplete ["KeyError: '_meta'"]
+PASS SMP4(i) S1 R1 stub: no approved version, so no canonical file
+PASS SMP4(ii) S1 R1 stub: integrated=0 approved inputs=0 pending after substantive revision=[]
+PASS SMP4(iii) S1 R1 stub: versions [1]
+PASS SMP4(iv) S1 R1 stub: history files modified other than by append: none
+PASS SMP4(v) S1 R1 stub: 10 paper directories; duplicated works: none
+PASS S1 substitution R2: outcome=approved:summary/research_summary_version1.md []
+PASS SMP4(i) S1 R2 stub: canonical == summary/research_summary_version1.md
+PASS SMP4(ii) S1 R2 stub: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) S1 R2 stub: versions [1]
+PASS SMP4(iv) S1 R2 stub: history files modified other than by append: none
+PASS SMP4(v) S1 R2 stub: 10 paper directories; duplicated works: none
+PASS S1 substitution W4: outcome=approved:summary/research_summary_version1.md []
+PASS SMP4(i) S1 W4 stub: canonical == summary/research_summary_version1.md
+PASS SMP4(ii) S1 W4 stub: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) S1 W4 stub: versions [1]
+PASS SMP4(iv) S1 W4 stub: history files modified other than by append: none
+PASS SMP4(v) S1 W4 stub: 10 paper directories; duplicated works: none
+PASS MPG6 failure in r1_extract: reached=True outcome=incomplete v2=incomplete
+PASS SMP4(i) MPG6 r1_extract: canonical == summary/research_summary_version1.md
+PASS SMP4(ii) MPG6 r1_extract: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) MPG6 r1_extract: versions [1, 2]
+PASS SMP4(iv) MPG6 r1_extract: history files modified other than by append: none
+PASS SMP4(v) MPG6 r1_extract: 11 paper directories; duplicated works: none
+INFO MPG6 r1_extract recovery: outcome=approved:summary/research_summary_version3b.md N=3
+PASS MPG6 failure in w3_relate: reached=True outcome=incomplete v2=incomplete
+PASS SMP4(i) MPG6 w3_relate: canonical == summary/research_summary_version1.md
+PASS SMP4(ii) MPG6 w3_relate: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) MPG6 w3_relate: versions [1, 2]
+PASS SMP4(iv) MPG6 w3_relate: history files modified other than by append: none
+PASS SMP4(v) MPG6 w3_relate: 11 paper directories; duplicated works: none
+INFO MPG6 w3_relate recovery: outcome=approved:summary/research_summary_version3b.md N=3
+PASS MPG6 failure in r3_classify_changes: reached=True outcome=incomplete v2=incomplete
+PASS SMP4(i) MPG6 r3_classify_changes: canonical == summary/research_summary_version1.md
+PASS SMP4(ii) MPG6 r3_classify_changes: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) MPG6 r3_classify_changes: versions [1, 2]
+PASS SMP4(iv) MPG6 r3_classify_changes: history files modified other than by append: none
+PASS SMP4(v) MPG6 r3_classify_changes: 11 paper directories; duplicated works: none
+INFO MPG6 r3_classify_changes recovery: outcome=approved:summary/research_summary_version3b.md N=3
+PASS MPG6 failure in r2_check_support: reached=True outcome=incomplete v2=incomplete
+PASS SMP4(i) MPG6 r2_check_support: canonical == summary/research_summary_version1.md
+PASS SMP4(ii) MPG6 r2_check_support: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) MPG6 r2_check_support: versions [1, 2]
+PASS SMP4(iv) MPG6 r2_check_support: history files modified other than by append: none
+PASS SMP4(v) MPG6 r2_check_support: 11 paper directories; duplicated works: none
+INFO MPG6 r2_check_support recovery: outcome=approved:summary/research_summary_version3b.md N=3
+PASS MPG6 failure in w4_verdict: reached=True outcome=incomplete v2=incomplete
+PASS SMP4(i) MPG6 w4_verdict: canonical == summary/research_summary_version1.md
+PASS SMP4(ii) MPG6 w4_verdict: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) MPG6 w4_verdict: versions [1, 2]
+PASS SMP4(iv) MPG6 w4_verdict: history files modified other than by append: none
+PASS SMP4(v) MPG6 w4_verdict: 11 paper directories; duplicated works: none
+INFO MPG6 w4_verdict recovery: outcome=approved:summary/research_summary_version3b.md N=3
+PASS MPG6 failure in w5_triage: reached=True outcome=incomplete v2=incomplete
+PASS SMP4(i) MPG6 w5_triage: canonical == summary/research_summary_version1.md
+PASS SMP4(ii) MPG6 w5_triage: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) MPG6 w5_triage: versions [1, 2]
+PASS SMP4(iv) MPG6 w5_triage: history files modified other than by append: none
+PASS SMP4(v) MPG6 w5_triage: 11 paper directories; duplicated works: none
+INFO MPG6 w5_triage recovery: outcome=approved:summary/research_summary_version3b.md N=3
+PASS MPG6 failure in w5_apply: reached=True outcome=incomplete v2=incomplete
+PASS SMP4(i) MPG6 w5_apply: canonical == summary/research_summary_version1.md
+PASS SMP4(ii) MPG6 w5_apply: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) MPG6 w5_apply: versions [1, 2]
+PASS SMP4(iv) MPG6 w5_apply: history files modified other than by append: none
+PASS SMP4(v) MPG6 w5_apply: 11 paper directories; duplicated works: none
+INFO MPG6 w5_apply recovery: outcome=approved:summary/research_summary_version3b.md N=3
+PASS MPG6 failure in w6_validate: reached=True outcome=incomplete v2=incomplete
+PASS SMP4(i) MPG6 w6_validate: canonical == summary/research_summary_version1.md
+PASS SMP4(ii) MPG6 w6_validate: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) MPG6 w6_validate: versions [1, 2]
+PASS SMP4(iv) MPG6 w6_validate: history files modified other than by append: none
+PASS SMP4(v) MPG6 w6_validate: 11 paper directories; duplicated works: none
+INFO MPG6 w6_validate recovery: outcome=approved:summary/research_summary_version3b.md N=3
+FAIL W6-AC9 deferred consequential rec that precludes approval is not approved: outcome=approved:summary/research_summary_version2.md; dispositions=[('defer', 'consequential')]

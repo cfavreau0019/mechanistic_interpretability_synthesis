@@ -8,7 +8,7 @@ FAIL K5-09 stray file reported (W2-S1): W2 notes=[]
 PASS K5-09 stray file untouched: 
 FAIL K5-10 W2-S1 never overwrite canonical: outcome=approved:summary/research_summary_version2.md mode=initial N=2; writes to research_summary.md=1
 PASS K5-10 W2-S1 never reuse N=1: N=2
-INFO K5-10 report: W2 operation record: [{'op': 'W2', 'outcome': 'ok', 'detail': 'mode=initial N=2 inputs=10 research_summary.md exists but state records no approved version; left untouched (not treated as a baseline)', 'at': '2026-12-11T23:52:31+00:00'}]
+INFO K5-10 report: W2 operation record: [{'op': 'W2', 'outcome': 'ok', 'detail': 'mode=initial N=2 inputs=10 research_summary.md exists but state records no approved version; left untouched (not treated as a baseline)', 'at': '2026-12-13T00:46:44+00:00'}]
 PASS K5-11 W2-S1 conservative stop: outcome=incomplete; error=["BaselineError: approved version 2 has no readable file ('summary/research_summary_version2.md')"]
 PASS F4a W0-AC3: outcome=incomplete
 INFO F4a after failure: canonical unchanged=True
@@ -139,3 +139,5 @@ PASS SMP4(iv) MPG6 w6_validate: history files modified other than by append: non
 PASS SMP4(v) MPG6 w6_validate: 11 paper directories; duplicated works: none
 INFO MPG6 w6_validate recovery: outcome=approved:summary/research_summary_version3b.md N=3
 FAIL W6-AC9 deferred consequential rec that precludes approval is not approved: outcome=approved:summary/research_summary_version2.md; dispositions=[('defer', 'consequential')]
+FAIL MPG7 v1.3 delimiter holds against content: outcome=approved:summary/research_summary_version1b.md; payload reached={'w1_screen': 1, 'w4_coverage': 1, 'w4_dim_A': 1, 'w4_dim_B': 1, 'w4_dim_D': 1, 'w4_dim_E': 1, 'w4_verdict': 1, 'w5_triage': 1, 'w5_apply': 1}; payload outside any <source> block={'w1_screen': 1, 'w4_coverage': 1, 'w4_dim_A': 1, 'w4_dim_B': 1, 'w4_dim_D': 1, 'w4_dim_E': 1, 'w4_verdict': 1, 'w5_triage': 1, 'w5_apply': 1}
+FAIL R4-AC7 v1.3 earlier assessment kept after re-assessment: arxiv-1602.04938: first basis still recorded=False; now=SECOND-ASSESSMENT studies internal mecha
