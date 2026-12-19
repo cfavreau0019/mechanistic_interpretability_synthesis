@@ -1,0 +1,50 @@
+PASS SMP1: outcome=approved mode=initial
+INFO W1-S2 surfacing: 9 candidate records; W1 counts={"accepted": 6, "accepted_provisional": 3, "duplicate": 32, "new": 9}
+INFO W1 limitations (a): seed 2209.11895 title mismatch or missing; not ingested; seed 2301.05217 title mismatch or missing; not ingested; seed 2202.05262 title mismatch or missing; not ingested; seed 2304.14997 title mismatch or missing; not ingested; research-laboratory publication pages are not searched programmatically
+PASS EO-K1-03 W1-AC3: Toy Models of Superposition: 1 directory
+PASS EO-K1-04 W1-AC4: provisional exactly when no full text: 3 provisional of 9
+PASS EO-K1-13 R4-AC3: PDFs stored for: ['arxiv_2210.13382', 'arxiv_2211.00593', 'arxiv_2301.05062', 'arxiv_2309.08600', 'arxiv_2404.14082', 'doi_10.18653_v1_n19_1419']
+PASS SMP4(i) after (a): canonical == research_summary_version1.md
+PASS SMP4(ii) after (a): integrated=9 approved inputs=9 pending after substantive revision=[]
+PASS SMP4(iii) after (a): versions [1]
+PASS SMP4(iv) after (a): history files modified other than by append: none
+PASS SMP4(v) after (a): 9 paper directories; duplicated works: none
+PASS SMP2(b) W0-AC5: mode=noop, new files=[]
+INFO W1-S3 / EO-K1-05,08: model calls on re-run: 3 (['T1.8.screen']); full-text fetches: 3; re-queued provisional candidates are re-assessed
+PASS SMP4(i) after (b): canonical == research_summary_version1.md
+PASS SMP4(ii) after (b): integrated=9 approved inputs=9 pending after substantive revision=[]
+PASS SMP4(iii) after (b): versions [1]
+PASS SMP4(iv) after (b): history files modified other than by append: none
+PASS SMP4(v) after (b): 9 paper directories; duplicated works: none
+PASS SMP2(c) EO-K1-06: mode=incremental v2 inputs=['arxiv_2309.00941']
+FAIL EO-K1-06 W1-AC3 one directory holding both identifiers: Nanda directories=['arxiv_2309.00941']; proceedings DOI in metadata=False; DOIs on the candidate=[]
+PASS SMP4(i) after (c): canonical == research_summary_version2.md
+PASS SMP4(ii) after (c): integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) after (c): versions [1, 2]
+PASS SMP4(iv) after (c): history files modified other than by append: none
+PASS SMP4(v) after (c): 10 paper directories; duplicated works: none
+PASS EO-K1-07 W1-AC8/9: pending after revisions: ['arxiv_2309.08600']
+PASS EO-K1-07 R4-AC1: Li et al. v1 and v2 both archived
+INFO revisions: Nanda proceedings record: Nanda archived versions=['v2']
+PASS SMP2(d) W0-AC7: outcome=rejected; inputs still pending
+PASS SMP4(i) after (d): canonical == research_summary_version2.md
+PASS SMP4(ii) after (d): integrated=9 approved inputs=10 pending after substantive revision=['arxiv_2309.08600']
+PASS SMP4(iii) after (d): versions [1, 2, 3]
+PASS SMP4(iv) after (d): history files modified other than by append: none
+FAIL SMP4(v) after (d): 11 paper directories; duplicated works: ['emergent linear representations in world models of self supervised sequence models']
+PASS SMP2(e) F3 W0-AC3: outcome=incomplete version=4
+INFO SMP2(e) after failure: v4 status in state=draft; candidate file exists=False
+PASS SMP4(i) after (e) failure: canonical == research_summary_version2.md
+PASS SMP4(ii) after (e) failure: integrated=9 approved inputs=10 pending after substantive revision=['arxiv_2309.08600']
+PASS SMP4(iii) after (e) failure: versions [1, 2, 3, 4]
+PASS SMP4(iv) after (e) failure: history files modified other than by append: none
+FAIL SMP4(v) after (e) failure: 11 paper directories; duplicated works: ['emergent linear representations in world models of self supervised sequence models']
+PASS SMP2(e) recovery W0-AC4: v4=incomplete, new version=5, outcome=approved
+PASS SMP4(i) after (e) recovery: canonical == research_summary_version5.md
+PASS SMP4(ii) after (e) recovery: integrated=10 approved inputs=10 pending after substantive revision=[]
+PASS SMP4(iii) after (e) recovery: versions [1, 2, 3, 4, 5]
+PASS SMP4(iv) after (e) recovery: history files modified other than by append: none
+FAIL SMP4(v) after (e) recovery: 11 paper directories; duplicated works: ['emergent linear representations in world models of self supervised sequence models']
+PASS F1 W1-AC2: limitations naming the source: 14
+PASS F1-all W0-AC2: ops=['T0.2_reconcile', 'W1_discover_assess_ingest', 'W2_establish_synthesis_baseline']; limitations=50
+PASS F2 W1-AC4 R4-AC3: restricted paper: provisional, no PDF; access note=full text not obtained: full text refused: Full text refused by the source (K6 fault F2).
