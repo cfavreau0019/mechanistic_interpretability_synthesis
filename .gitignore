@@ -1,3 +1,4 @@
+.env
 .cache/
 state/.lock
 __pycache__/
