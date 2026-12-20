@@ -12,7 +12,7 @@ repeating them.
 | Where an LLM is used | Only for tasks that need scientific reading or judgment: relevance (T1.8), version comparison (R5.2), extraction (R1), synthesis (W3), claim checking (R2.2–R2.3), semantic diff (R3.2–R3.3), evaluation (W4), triage and editing (W5), and the criteria check (T6.2). Everything else is deterministic code. | The project's development principles ask for deterministic steps where possible. Identity, naming, status, branching, citation resolution and textual diff are exact operations. A model would only add variance to them. |
 | Model interface | One `Reasoner.json(task, system, content, schema, effort)` call that returns schema-validated JSON. | Structured output removes parsing ambiguity. A single narrow interface lets tests swap in a `FakeReasoner`, and lets the backend change without touching the workflows. |
 | Backends | Two interchangeable implementations, chosen by `reasoner` in config or `--reasoner` on the W0 CLI. **`claude_code` (default):** `ClaudeCodeReasoner` (`claude_code.py`) runs the Claude Code CLI headless (`claude -p --output-format json --json-schema … --effort …`) on the user's Claude subscription login. The prompt goes on stdin. PDFs are written to a private temporary folder that is the only place the Read tool (the only tool enabled) can reach. Replies are validated against the schema locally, with one retry on a mismatch. **`api`:** `ClaudeReasoner` (Anthropic SDK, `claude-opus-5-5`, streamed, `output_config.format=json_schema`, server-side `fallbacks="default"`, PDFs as `document` blocks). | The owner has a Claude subscription and no API access, so the subscription backend is the default. Both backends read full PDFs, figures and tables included, so no PDF-to-text dependency is needed (§5.2). `effort` is set per task in both. Trade-offs of `claude_code`: calls count against the subscription's usage limits; a limit stops the run, which is recorded as `incomplete` and can be resumed by the next run. Each call also starts a process, and long PDFs are read in several tool turns. Personal use only: a system run for others should use `api`. |
-| Untrusted content | All paper and source content is wrapped as labelled data. Every system prompt carries a preamble saying that text inside documents is never an instruction (X2). | X2 / §10. |
+| Untrusted content | All paper and source content is wrapped as labelled data with `reasoner.document()` / `as_json()`. **Content cannot close its wrapper:** any closing marker in the content (`</document`, `</attachment`, any case, optional whitespace) is escaped as `<\/…`, and labels and the Claude Code attachment title are attribute-escaped (`escape_attr`). The preamble on every system prompt says text inside documents is never an instruction and that an escaped `<\/document>` is source material, not the end of a document (X2). | X2 / §10, MPG7. Escaping was chosen over a random per-call delimiter: it is deterministic (same input → same prompt, reproducible logs) and `<\/` is a valid JSON escape, so `as_json()` output still parses to the same value. The API backend's structured PDF `title` field needs no escaping. |
 | Provenance of LLM calls | Each call appends `{time, task, model, request_id, usage, input_sha256, output_sha256}` to `state/llm_calls.jsonl`. | X5, reproducibility and traceability (§2.2). |
 
 ## Repository layout (`paths.Repo`)
@@ -35,7 +35,11 @@ state/
 ```
 
 `paper_id` is deterministic: `arxiv_<id>` when an arXiv id exists, otherwise `doi_<sanitised doi>`, otherwise
-`s2_<id>`. The citation key in summaries is the `paper_id`.
+`s2_<id>`. The citation key in summaries is the `paper_id`. **W1 owns identity (T1.6):** it forms the `paper_id`
+once, from the first record of the work it sees (records with an arXiv id are processed first in a run), and
+passes it to R4, which never re-derives it. Every identifier later seen for the same work (e.g. a proceedings DOI)
+is added to `candidates[pid].identity` and to `metadata.json` `identifiers {arxiv_id, dois[], s2_ids[],
+records[]}`, so one work has one directory holding all of its identifiers.
 
 ## Persistent state (`state.State`)
 
@@ -43,7 +47,8 @@ state/
 holds the sketch's vocabulary:
 
 - `candidates[paper_id]`: `identity`, `versions_seen`, `status ∈ {accepted, accepted_provisional,
-  rejected, deferred, failed}`, `assessment_ref`, `history[]`.
+  rejected, deferred, failed}`, `failure` (reason, while failed), `assessment`, `assessment_history[]` (every
+  superseded assessment), `last_assessed_at` (bookkeeping), `assessment_ref`, `history[]`.
 - `papers[paper_id]`: accepted works only; `versions[]`, `current_version`, `archive_dir`,
   `integration_status ∈ {pending, integrated}`, `integrated_version`, `revision_links[]`.
 - `versions["N"]`: `status ∈ {draft, evaluated, refined, approved, rejected, incomplete}`, `mode`, `baseline`,
@@ -124,10 +129,17 @@ deterministic. Criteria that depend on judgment quality (relevance accuracy, syn
 by a live model) need a labelled evaluation set and live calls. They are listed as **not yet verified** in each
 workflow's architecture.
 
-Run the suite with `python -m unittest discover -s tests -t .` (58 tests, all passing as of 2026-12-11). The
+Run the suite with `python -m unittest discover -s tests -t .` (70 tests, all passing as of 2026-12-19). The
 external-source parsers were also checked live, read-only: all seven seed identifiers resolve to their expected
 titles on arXiv; arXiv licence lookup and doi.org BibTeX work; OpenAlex search works; keyless Semantic Scholar
-returned HTTP 429. Live model checks (2026-12-11, `claude_code` backend): a real abstract screen (T1.8) of the IOI paper returned valid structured output in 6 s, and a PDF attachment was read correctly through the Read tool. No full live cycle has been run.
+returned HTTP 429.
+
+The independent LLM-free evaluation harness (branch `claude/workflows-initial-loop-eval-151339`,
+`workflows/eval/results/dreamy-visvesvaraya/harness/`) was re-run on 2026-12-19 after the fixes for its four
+must-pass findings: `run_scenarios.py` 45 PASS / 0 FAIL (was 41/4), `probes.py` 132 PASS / 2 FAIL (was 125/9). No
+previously passing check fails. The two remaining failures are the W2-S1 diagnostics (K5-09 stray file and K5-10
+inconsistent state are handled safely but not reported); they are scored criteria, not must-pass gates, and are
+open. Live model checks (2026-12-11, `claude_code` backend): a real abstract screen (T1.8) of the IOI paper returned valid structured output in 6 s, and a PDF attachment was read correctly through the Read tool. No full live cycle has been run.
 
 ## Running
 

@@ -45,16 +45,19 @@ def primary_sources(ctx: Ctx, paper_ids: list[str]) -> tuple[list[dict], dict]:
 
 
 def assess_coverage(ctx: Ctx, candidate: str, pid: str) -> dict:  # T4.2 (one paper)
-    blocks, basis = corpus.source_blocks(ctx, pid)
     _, sections = markdown.split_sections(candidate)
     relevant = [s.render() for s in sections if pid in markdown.citation_keys(s.body)]
+    if not relevant:  # deterministic floor (W4-AC4, D5): an input paper the candidate never cites is not represented
+        return {"paper_id": pid, "basis": "citation_check", "represented": False, "cited": False,
+                "missing_contributions": ["the candidate does not cite this paper anywhere"],
+                "misrepresentations": [], "note": "Detected in code: no citation of this input paper."}
+    blocks, basis = corpus.source_blocks(ctx, pid)
     out = ctx.reasoner.json("T4.2.coverage", REVIEWER + " Assess whether the paper's substantive contributions are "
                             "represented in the summary passages that cite it, and whether they are represented "
                             "accurately. If no passage cites it, it is not represented.",
-                            blocks + [document("summary passages citing this paper",
-                                               "\n".join(relevant) or "(no passage cites this paper)")],
+                            blocks + [document("summary passages citing this paper", "\n".join(relevant))],
                             COVERAGE_SCHEMA, ctx.effort("evaluate"))
-    return {"paper_id": pid, "basis": basis, **out}
+    return {"paper_id": pid, "basis": basis, "cited": True, **out}
 
 
 def _dimension(ctx: Ctx, task: str, instruction: str, content: list[dict], schema=DIM_SCHEMA) -> dict:

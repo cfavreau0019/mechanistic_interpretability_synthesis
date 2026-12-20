@@ -29,7 +29,7 @@ T4.10 evaluation_version<N>.md (fixed section layout) + state/evaluations/versio
 | **Verification failures become recommendations deterministically.** | Seeded defects found by R2 or coverage cannot be dropped by the consolidating model (W4-AC4). |
 | **Deterministic verdict guard.** | W4-AC8: an `approve` with unresolved consequential findings is impossible. `refine` without recommendations is rejected (forum I7), and W0 records the cycle as incomplete. |
 | Primary PDFs capped per call (`evaluation.max_pdfs_per_call`). Further papers enter as abstracts, and the basis is listed in the report. | Request-size limits. Coverage (T4.2) and support checks (R2) remain per paper, against full text, so every paper is checked against its primary source somewhere. |
-| Coverage is checked against the citing passages only. | Each coverage call stays small. Because "represented" means cited, an uncited paper is reported as not represented (W4-AC4). |
+| Coverage is checked against the citing passages only. **An input paper the candidate never cites is marked not represented in code, without a model call** (deterministic floor). | Each coverage call stays small. Because "represented" means cited, the uncited case needs no judgment, and the floor cannot be lost to a model that says "represented" (W4-AC4, D5). The hard failure becomes an `R-V*` recommendation like any other. |
 | Report layout is fixed (shared architecture). A JSON twin is the interface to W5 and W6. | Downstream workflows never parse Markdown. The appendable layout resolves the W4 report-layout ambiguity. |
 
 ## Limitations
@@ -44,4 +44,5 @@ T4.10 evaluation_version<N>.md (fixed section layout) + state/evaluations/versio
 |---|---|
 | W4-AC1, AC2 (structure), AC3, AC7 (shape), AC8 | `tests/test_w3_to_w6.py` (report sections and identification; diff present only in incremental mode; guard approve→refine; refine without recommendations raises; R2 failures become R-V recommendations) |
 | W4-AC9 | `tests/test_w3_to_w6.py` (synthesis notes other than the limitation log never reach the model) |
-| W4-AC4, AC5, AC6 and the quality dimensions | Seeded-defect detection by a live model is **not yet verified**. |
+| W4-AC4 floor | D4 (dangling citation) via R2 in code; D5 (uncited input paper) in code: `tests/test_eval_fixes.py` `W4OmittedPaperFloor` (flagged even when the coverage model says "represented"). External harness "EO-K4-01 W4-AC4-floor D5" passes. |
+| W4-AC4 beyond the floor, AC5, AC6 and the quality dimensions | Seeded-defect detection by a live model is **not yet verified**. |
