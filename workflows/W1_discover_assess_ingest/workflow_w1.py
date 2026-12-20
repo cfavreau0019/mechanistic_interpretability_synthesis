@@ -4,15 +4,19 @@ from __future__ import annotations
 import re
 
 from ..common import fsutil
-from ..common.context import Ctx, WorkflowError
+from ..common.context import Ctx
 from ..common.paths import make_paper_id
-from ..common.reasoner import ReasonerError, S, I, arr, document, enum, obj, pdf as pdf_block, text
+from ..common.reasoner import S, I, arr, document, enum, obj, pdf as pdf_block, text
 from ..common.sources import SourceError, Work
 from ..common.state import now
-from ..R4_archive_paper.workflow_r4 import archive_paper
+from ..R4_archive_paper.workflow_r4 import archive_paper, record_identifiers
 from ..R5_compare_paper_versions.workflow_r5 import compare_paper_versions
 
 RUBRIC_VERSION = "placeholder-0"  # thresholds in config["relevance"]; real rubric deferred (§5.2, Q13)
+# Fields of an assessment that change on every re-assessment without changing its content (bookkeeping).
+ASSESSMENT_BOOKKEEPING = ("assessed_at",)
+# Candidates assessed again on the next run (T1.2; forum I2). None = processing interrupted before a status was set.
+REQUEUE_STATUSES = ("deferred", "accepted_provisional", "failed", None)
 CONTRIBUTION_TYPES = ("empirical_mechanism", "methodology", "theory", "resource_dataset_benchmark",
                       "evaluation_of_methods_or_explanations", "negative_result_or_critique", "review_or_synthesis")
 
@@ -69,6 +73,11 @@ def resolve_candidate_identity(state, work: Work, requeued: set[str], seen_this_
         return "revised_version", pid
     if (work.publication_status == "published" and work.doi and work.doi not in c["identity"].get("dois", [])
             and c["identity"].get("publication_status") != "published"):
+        return "revised_version", pid
+    # a published record (no arXiv version) whose version was never ingested, e.g. proceedings first seen as a
+    # same-run duplicate of the preprint: its DOI is already merged, but the published version is still new
+    if (work.publication_status == "published" and not work.arxiv_version and c.get("status")
+            and work.version_label not in c.get("versions_seen", [])):
         return "revised_version", pid
     if pid in requeued:
         return "requeued", pid
@@ -134,6 +143,22 @@ def _candidate_record(state, pid: str, work: Work) -> dict:
     return c
 
 
+def merge_identifiers(ctx: Ctx, pid: str, work: Work) -> bool:
+    """A duplicate or unchanged record's extra identifiers go on the existing candidate and, if archived, into its
+    metadata.json (W1-AC3: one work, one directory holding every identifier). Version and status are untouched."""
+    ident = ctx.state.candidates[pid]["identity"]
+    before = repr(ident)
+    if work.doi and work.doi.lower() not in [x.lower() for x in ident.setdefault("dois", [])]:
+        ident["dois"].append(work.doi)
+    for key in ("arxiv_id", "s2_id"):
+        if getattr(work, key) and not ident.get(key):
+            ident[key] = getattr(work, key)
+    changed = repr(ident) != before
+    if pid in ctx.state.papers:
+        changed = record_identifiers(ctx, pid, work) or changed
+    return changed
+
+
 def _gather(ctx: Ctx, plan: dict, requeued: list[str]) -> list[Work]:
     st, pool = ctx.state, []
     # T1.2 requeue_deferred_and_provisional_candidates
@@ -175,7 +200,9 @@ def _gather(ctx: Ctx, plan: dict, requeued: list[str]) -> list[Work]:
     st.add_limitation("research-laboratory publication pages are not searched programmatically")
     if len(expanded) > exp["max_new_candidates"]:
         st.add_limitation(f"citation expansion truncated at {exp['max_new_candidates']} candidates")
-    return pool
+    # re-queued first, then records with an arXiv id, so a work's preprint identity is claimed before a
+    # proceedings/journal record of the same work arrives (which then merges into it as a duplicate)
+    return sorted(pool, key=lambda w: 0 if w.found_via == "requeue" else 1 if w.arxiv_id else 2)
 
 
 def _enrich(ctx: Ctx, work: Work) -> Work:
@@ -213,17 +240,16 @@ def _process(ctx: Ctx, work: Work, cls: str, pid: str) -> str:
         c["access_limitation"] = "no open-access full text located"
 
     # T1.8 assess_mi_relevance, T1.9 decide_candidate_status
-    assessment = assess_mi_relevance(ctx, work, pdf)
+    assessment, changed = _record_assessment(c, assess_mi_relevance(ctx, work, pdf))
     status = decide_candidate_status(ctx, assessment)
-    c["assessment"] = assessment
 
     if status in ("accepted", "accepted_provisional"):
         r5 = None
         if cls == "revised_version" and old_version:
             r5 = compare_paper_versions(ctx, pid, old_version, work, pdf)
         already = work.version_label in st.papers.get(pid, {}).get("versions", [])
-        archive_paper(ctx, work, assessment, cls, pdf, r5)
-        if already:  # re-assessment of an archived version (e.g. provisional -> full text)
+        archive_paper(ctx, work, assessment, cls, pdf, r5, paper_id=pid)
+        if already and changed:  # re-assessment of an archived version (e.g. provisional -> full text)
             _update_archived_assessment(ctx, pid, work.version_label, assessment)
         c["assessment_ref"] = f"{st.papers[pid]['archive_dir']}/relevance/{work.version_label}.json"
         # T1.10 mark_pending_integration
@@ -234,11 +260,38 @@ def _process(ctx: Ctx, work: Work, cls: str, pid: str) -> str:
     return status
 
 
+def _content(assessment: dict | None) -> dict | None:
+    return None if assessment is None else {k: v for k, v in assessment.items() if k not in ASSESSMENT_BOOKKEEPING}
+
+
+def _record_assessment(c: dict, new: dict) -> tuple[dict, bool]:
+    """Keep every earlier assessment (X5). A re-assessment with the same content keeps the existing record, so an
+    identical re-run changes no archive file; only state's bookkeeping field `last_assessed_at` moves."""
+    old = c.get("assessment")
+    c["last_assessed_at"] = new["assessed_at"]
+    if _content(old) == _content(new):
+        return old, False
+    if old is not None:
+        c.setdefault("assessment_history", []).append(old)
+    c["assessment"] = new
+    return new, True
+
+
 def _update_archived_assessment(ctx: Ctx, pid: str, version: str, assessment: dict) -> None:
+    """Supersede the archived relevance record without destroying it: the old one moves to relevance/history/."""
     d = ctx.repo.paper_dir(pid)
-    fsutil.write_json(d / "relevance" / f"{version}.json", assessment)
+    current = d / "relevance" / f"{version}.json"
+    old = fsutil.read_json(current)
     meta = fsutil.read_json(d / "metadata.json")
-    meta["versions"][version]["relevance_provisional"] = assessment["provisional"]
+    entry = meta["versions"][version]
+    if old is not None:
+        stamp = re.sub(r"[^0-9A-Za-z]+", "", str(old.get("assessed_at", "unknown")))
+        ref = f"relevance/history/{version}@{stamp}.json"
+        fsutil.write_json(d / ref, old)
+        if ref not in entry.setdefault("relevance_history", []):
+            entry["relevance_history"].append(ref)
+    fsutil.write_json(current, assessment)
+    entry["relevance_provisional"] = assessment["provisional"]
     fsutil.write_json(d / "metadata.json", meta)
 
 
@@ -247,23 +300,32 @@ def discover_assess_ingest(ctx: Ctx) -> dict:
     initial = st.latest_approved() is None  # W1's notion of "initial" (flagged ambiguity; decided here)
     plan = build_discovery_plan(ctx, initial)                                   # T1.1
     requeued = sorted(pid for pid, c in st.candidates.items()
-                      if c.get("status") in ("deferred", "accepted_provisional"))  # T1.2
+                      if c.get("status") in REQUEUE_STATUSES and c.get("work"))  # T1.2
     pool = _gather(ctx, plan, requeued)                                         # T1.2 - T1.5
     counts: dict[str, int] = {}
     seen: set[str] = set()
     for work in pool:
-        cls, pid = resolve_candidate_identity(st, work, set(requeued), seen)   # T1.6
-        counts[cls] = counts.get(cls, 0) + 1
-        if cls in ("known_unchanged", "duplicate"):
-            continue
-        seen.add(pid)
-        work = _enrich(ctx, work)
-        try:
+        pid, cls = None, "unidentified"
+        try:  # every per-candidate step, identity included: any exception → this candidate failed, loop goes on
+            cls, pid = resolve_candidate_identity(st, work, set(requeued), seen)  # T1.6
+            if cls in ("known_unchanged", "duplicate"):
+                counts[cls] = counts.get(cls, 0) + 1
+                if merge_identifiers(ctx, pid, work):
+                    st.save()
+                continue
+            counts[cls] = counts.get(cls, 0) + 1
+            seen.add(pid)
+            work = _enrich(ctx, work)
             status = _process(ctx, work, cls, pid)                              # T1.7 - T1.10
-        except (SourceError, ReasonerError, WorkflowError, OSError) as exc:
+            st.candidates[pid].pop("failure", None)
+        except Exception as exc:  # noqa: BLE001 - recorded per candidate (W1-AC7)
+            status, reason = "failed", f"{type(exc).__name__}: {exc}"
+            if pid is None:  # no identity could be formed: nothing to key a candidate record on
+                st.add_limitation(f"candidate '{(work.title or '?')[:80]}' could not be identified: {reason}")
+                counts["failed"] = counts.get("failed", 0) + 1
+                continue
             _candidate_record(st, pid, work)
-            status = "failed"
-            st.candidates[pid]["failure"] = f"{type(exc).__name__}: {exc}"
+            st.candidates[pid]["failure"] = reason
         st.set_candidate_status(pid, status, note=f"{cls} via {work.found_via}")  # T1.11 persist (all outcomes)
         counts[status] = counts.get(status, 0) + 1
         st.save()

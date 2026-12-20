@@ -12,9 +12,39 @@ def _storable(licence: str | None, allowed: list[str]) -> bool:
     return bool(licence) and licence.lower().strip() in allowed
 
 
+def _merge_identifiers(meta: dict, work: Work) -> bool:
+    """Add the work's persistent identifiers to metadata["identifiers"]; True if anything was new."""
+    ids = meta.setdefault("identifiers", {"arxiv_id": None, "dois": [], "s2_ids": [], "records": []})
+    before = repr(ids)
+    if work.arxiv_id and not ids["arxiv_id"]:
+        ids["arxiv_id"] = work.arxiv_id
+    if work.doi and work.doi.lower() not in [x.lower() for x in ids["dois"]]:
+        ids["dois"].append(work.doi)
+    if work.s2_id and work.s2_id not in ids["s2_ids"]:
+        ids["s2_ids"].append(work.s2_id)
+    rec = {"source": work.source, "doi": work.doi, "arxiv_id": work.arxiv_id, "venue": work.venue,
+           "publication_status": work.publication_status, "landing_url": work.landing_url}
+    if rec not in ids["records"]:
+        ids["records"].append(rec)
+    return repr(ids) != before
+
+
+def record_identifiers(ctx: Ctx, paper_id: str, work: Work) -> bool:
+    """Merge another record's identifiers (e.g. a proceedings DOI found alongside the preprint) into an existing
+    archive. No directory is created and nothing is written unless an identifier is new (X4)."""
+    path = ctx.repo.paper_dir(paper_id) / "metadata.json"
+    meta = fsutil.read_json(path)
+    if not meta or not _merge_identifiers(meta, work):
+        return False
+    fsutil.write_json(path, meta)
+    return True
+
+
 def archive_paper(ctx: Ctx, work: Work, assessment: dict, identity_class: str, pdf: bytes | None,
-                  r5: dict | None = None) -> dict:
-    pid = make_paper_id(work.arxiv_id, work.doi, work.s2_id)
+                  r5: dict | None = None, paper_id: str | None = None) -> dict:
+    """paper_id: the identity W1 resolved (T1.6). Always passed by W1; derived from the record only for direct
+    calls, so one work never gets a second directory because a later record lacks the first one's identifier."""
+    pid = paper_id or make_paper_id(work.arxiv_id, work.doi, work.s2_id)
     version = work.version_label
     d = ctx.repo.paper_dir(pid)
 
@@ -22,6 +52,7 @@ def archive_paper(ctx: Ctx, work: Work, assessment: dict, identity_class: str, p
     meta = fsutil.read_json(d / "metadata.json") or {"paper_id": pid, "created": now(), "versions": {}}
     if version in meta["versions"]:
         return meta  # already archived: idempotent (X4)
+    _merge_identifiers(meta, work)
 
     files, missing = {}, {}
 

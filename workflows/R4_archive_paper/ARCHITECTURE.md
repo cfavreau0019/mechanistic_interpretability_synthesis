@@ -1,7 +1,8 @@
 # R4_archive_paper — Architecture
 
 Contract: `WORKFLOW_DESCRIPTION.md`. Shared interfaces: `../common/ARCHITECTURE.md`.
-Implementation: `workflow_r4.py`, entry point `archive_paper(ctx, work, assessment, identity_class, pdf, r5)`.
+Implementation: `workflow_r4.py`, entry points `archive_paper(ctx, work, assessment, identity_class, pdf, r5=None,
+paper_id=None)` and `record_identifiers(ctx, paper_id, work)`.
 
 ## Approach
 
@@ -11,8 +12,10 @@ inference would add risk (invented metadata) and no benefit (R4-AC2). `metadata.
 
 ```
 archive_paper(work, assessment, identity_class, pdf, r5):
-  T.R4.1 dir = papers/<paper_id>; meta = existing metadata.json or new
+  T.R4.1 paper_id = the id W1 resolved (paper_id=); derived from the record only for direct calls
+         dir = papers/<paper_id>; meta = existing metadata.json or new
          if work.version already in meta.versions: return meta                  # idempotent
+         meta.identifiers ∪= work's arXiv id, DOI, S2 id and a short source record
   T.R4.2 licence = sources.get_license(work)                                    # arXiv-declared licence (OAI-PMH), else OpenAlex best_oa_location
          if pdf and licence in config.licences_storable: write <version>/paper.pdf
          else: record access_note (licence unknown or restrictive) + authoritative landing/pdf URL
@@ -31,11 +34,11 @@ archive_paper(work, assessment, identity_class, pdf, r5):
 
 | Task | Approach | Inputs → outputs | Dependencies |
 |---|---|---|---|
-| T.R4.1 | One directory per `paper_id`. A revision adds a `versions[v]` entry and its own `<v>/` subdirectory. Earlier versions are never touched. | work → directory | `paths.make_paper_id` |
+| T.R4.1 | One directory per work, named by the `paper_id` W1 resolved. A revision (including a newly published version of a preprint) adds a `versions[v]` entry and its own `<v>/` subdirectory. Earlier versions are never touched. `metadata.json` `identifiers` holds every identifier seen for the work. `record_identifiers` adds a later duplicate record's identifiers, writing only if one is new. | work, paper_id → directory | `paths.make_paper_id` (direct calls only) |
 | T.R4.2 | Store the file only if the licence (arXiv-declared first, else OpenAlex) is on the allowlist of open licences. Otherwise store the link and an access note. An unknown licence counts as "not storable". | pdf, licence → `paper.pdf` or note | `Sources.get_license` |
 | T.R4.3 | BibTeX from the DOI registration agency. arXiv-only works use their DataCite DOI. "Verified" means it came from that authority (this settles R4's ambiguity at the design level). | doi → `citation.bib` | `Sources.get_bibtex` |
 | T.R4.4 | Regex over author-provided text (abstract, arXiv comments) for GitHub, GitLab, HuggingFace, Zenodo and OSF links, labelled `official`. | work → resources | — |
-| T.R4.5 | Writes the T1.8 record unchanged, including its `provisional` flag. | assessment → file | — |
+| T.R4.5 | Writes the T1.8 record unchanged, including its `provisional` flag. A later changed re-assessment (W1) moves the earlier record to `relevance/history/` rather than overwriting it. | assessment → file | — |
 | T.R4.6 | Each of pdf, bibtex, code and third-party resources that is absent gets an explicit reason. | — → `missing{}` | — |
 
 ## Alternatives considered
@@ -57,6 +60,8 @@ archive_paper(work, assessment, identity_class, pdf, r5):
 
 | Criterion | Verified by |
 |---|---|
-| R4-AC1, AC5, AC6, AC7 | `tests/test_r4_archive.py` (directory per work, revision extends, relevance record, missing flags, idempotence, failure before metadata) |
+| R4-AC1 | `tests/test_r4_archive.py` (revision extends) and `tests/test_eval_fixes.py` (`paper_id=` honoured; one directory for preprint + proceedings). External harness: every "SMP4(v)" check passes. |
+| R4-AC5, AC6 | `tests/test_r4_archive.py` (relevance record, missing flags) |
+| R4-AC7 | `tests/test_r4_archive.py` (idempotent re-run, failure before metadata leaves nothing recorded) and `tests/test_eval_fixes.py` `AssessmentHistoryKept` (changed re-assessment keeps the earlier one in state and `relevance/history/`; identical re-assessment leaves `papers/` byte-identical). External harness: "R4-AC7 v1.3 earlier assessment kept after re-assessment" passes. |
 | R4-AC3 | `tests/test_r4_archive.py` (licence gating both ways) |
 | R4-AC2, AC4 | Partly: BibTeX only from source, never generated. Accuracy against real records needs live spot checks (**not yet verified**). |
